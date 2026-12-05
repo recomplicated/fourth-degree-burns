@@ -1,1 +1,6 @@
-[]
+[
+ {
+  "start": "0x003A39E0",
+  "note": "XPP: a push ebp / mov ebp,esp start that only a pointer in the image reaches (tools/missed_prologues.py after the first regen)."
+ }
+]
