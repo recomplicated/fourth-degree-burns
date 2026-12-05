@@ -142,6 +142,22 @@ static void fence_start(void)
         xbox_Nv2aMirrorFence(BO4_D3D_DEVICE, BO4_FENCE_PUT, BO4_FENCE_GET);
 }
 
+/* DirectSound's deferred-command service (0x00339102, about 27 times a
+ * second) resets the DSPs (0x00338EC2) unless the EP has written 0xCCCCCC to
+ * this word of its memory. On hardware the EP program DirectSound loads does
+ * that; the toolkit's DSP is a stub that runs no program, so every check
+ * failed, and each reset stalls the title 10 ms and stops the voice
+ * sequencer: holes and crackle the whole time. The reset never writes the
+ * word, so setting it once before the title starts holds. */
+#define BO4_EP_ALIVE_WORD  0xFE85A018u
+#define BO4_EP_ALIVE_VALUE 0x00CCCCCCu
+
+static void ep_alive_set(void)
+{
+    uint8_t *mem = (uint8_t *)(uintptr_t)g_xbox_mem_offset;
+    *(volatile uint32_t *)(mem + BO4_EP_ALIVE_WORD) = BO4_EP_ALIVE_VALUE;
+}
+
 /* From the toolkit's nv2a_mmio_hook.h (declared here to keep its platform
  * header out of a file that includes windows.h). */
 extern void nv2a_hook_init(ptrdiff_t xbox_mem_offset);
@@ -237,6 +253,7 @@ static int bo4_host_main(void)
             (uint8_t *)(uintptr_t)xbox_GetMemoryOffset());
         printf("MCPX APU: %s\n", g_apu_state ? "initialised" : "FAILED");
     }
+    ep_alive_set();
 
     xbox_OhciInit();
     xbox_WatchdogStart();
