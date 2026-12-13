@@ -200,10 +200,6 @@ int main(int argc, char **argv)
 
     /* Two pads, for the split-screen mode. */
     xr_default("RECOMP_USB_PADS", "2", 0);
-    /* The same D3D as Burnout 3: its far-fence wait at Present would spin
-     * until the segment scan has run everything queued. The DMA walk goes
-     * on once its fence is reached. */
-    xr_default("RECOMP_PB_WALK", "dma", 0);
     /* Mixbins 11 and 12 are the reverb sends, the loudest buckets in a race;
      * the stereo mixdown has no reverb, and summed dry they clip. */
     xr_default("RECOMP_APU_MIXBIN_GAINS", "11=0:0,12=0:0", 0);
