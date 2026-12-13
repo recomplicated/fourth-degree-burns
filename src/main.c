@@ -59,10 +59,6 @@ int recomp_dispatch_init(void);
 #define BO4_D3D_DEVICE  0x003A07C8u
 #define BO4_FENCE_PUT   0x2Cu
 #define BO4_FENCE_GET   0x30u
-/* The miniport (device+0x1C28)'s event at +0x1A4: D3D_BlockOnTime patches
- * software method 5 into the pushbuffer and waits on it (0x00392544) when
- * the GPU is 0x2000 or more behind. */
-#define BO4_WAKE_EVENT  0x1DCCu
 
 #ifndef BO4_DEFAULT_GAME_DIR
 #define BO4_DEFAULT_GAME_DIR "game\\bo4"
@@ -105,7 +101,6 @@ static BOOL load_xbe(const char *path, void **out_data, size_t *out_size)
  * the device again (Halo did, at boot) would otherwise have the GPU's progress
  * land in the freed word, and the next Present would wait for ever. */
 extern void nv2a_pb_set_semaphore_target(uint32_t guest_va);
-extern void nv2a_pb_set_wake_event(uint32_t guest_va);
 
 static DWORD WINAPI fence_target(LPVOID arg)
 {
@@ -118,8 +113,6 @@ static DWORD WINAPI fence_target(LPVOID arg)
             uint32_t word = *(volatile const uint32_t *)(mem + dev + BO4_FENCE_GET);
             if (word && xr_guest_readable(word, 4) && (word != last_word || dev != last_dev)) {
                 nv2a_pb_set_semaphore_target(word);
-                if (BO4_WAKE_EVENT)
-                    nv2a_pb_set_wake_event(dev + BO4_WAKE_EVENT);
                 fprintf(stderr, "[FENCE] semaphore target 0x%08X (device 0x%08X)\n",
                         word, dev);
                 last_dev = dev;
@@ -136,10 +129,7 @@ static void fence_start(void)
         fprintf(stderr, "[FENCE] g_pDevice not known yet: no fence registered\n");
         return;
     }
-    if (getenv("RECOMP_PB_EXEC") && *getenv("RECOMP_PB_EXEC"))
-        CloseHandle(CreateThread(NULL, 0, fence_target, NULL, 0, NULL));
-    else
-        xbox_Nv2aMirrorFence(BO4_D3D_DEVICE, BO4_FENCE_PUT, BO4_FENCE_GET);
+    CloseHandle(CreateThread(NULL, 0, fence_target, NULL, 0, NULL));
 }
 
 /* DirectSound's deferred-command service (0x00339102, about 27 times a
@@ -212,7 +202,7 @@ int main(int argc, char **argv)
     xr_default("RECOMP_USB_PADS", "2", 0);
     /* The same D3D as Burnout 3: its far-fence wait at Present would spin
      * until the segment scan has run everything queued. The DMA walk goes
-     * on once its fence is reached; it needs the wake event above. */
+     * on once its fence is reached. */
     xr_default("RECOMP_PB_WALK", "dma", 0);
     /* Mixbins 11 and 12 are the reverb sends, the loudest buckets in a race;
      * the stereo mixdown has no reverb, and summed dry they clip. */
