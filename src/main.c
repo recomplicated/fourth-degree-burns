@@ -203,7 +203,7 @@ int main(int argc, char **argv)
     /* Mixbins 11 and 12 are the reverb sends, the loudest buckets in a race;
      * the stereo mixdown has no reverb, and summed dry they clip. */
     xr_default("RECOMP_APU_MIXBIN_GAINS", "11=0:0,12=0:0", 0);
-    /* The environment defaults every game shares (static-cling's
+    /* The environment defaults every game shares (common/'s
      * xr_defaults.c); set any of them yourself to override. */
     xr_defaults_common(headless);
     return bo4_host_main();
