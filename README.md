@@ -8,6 +8,10 @@ with the toolkit's Vulkan renderer.
 
 Status: playable in-game.
 
+**[Download the latest release](https://github.com/recomplicated/fourth-degree-burns/releases/latest)**: the zip and how to install it.
+
+[![Burnout Revenge running on PC](https://img.youtube.com/vi/9xkJSPq9QMs/maxresdefault.jpg)](https://www.youtube.com/watch?v=9xkJSPq9QMs)
+
 It shares its toolkit fork and tools with
 [Third Degree Burns](https://github.com/rtaranu/third-degree-burns)
 (Burnout 3), whose layout it follows.
