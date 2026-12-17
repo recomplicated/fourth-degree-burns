@@ -29,11 +29,15 @@ folder on an SSD and drag your disc image onto `setup.cmd` (or run
 `setup.cmd <image or unpacked disc folder>`). It downloads a portable
 compiler (llvm-mingw), CMake and Ninja, about 240 MB, into `build/`, unpacks
 the disc to `game-data/` and builds the game: start it with `bin\bo4.exe`.
-Nothing is installed. It takes about 7 minutes on a Core i7-4790 (2014)
-with an SSD, plus the downloads. Allow 5 GB of disk: 2.4 GB for the disc and 1.2 GB
+Nothing is installed. It takes about 8 minutes on a Core i7-4790 (2014)
+with an SSD, plus the downloads. Allow 5 GB of disk: 2.3 GB for the disc and 1.2 GB
 for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
 `saves/` says 5 GB, but its files are sparse and take up almost nothing
 (a copy of them may take the full size).
+
+On a 16:9 screen, turn on Widescreen in the settings menu (F1, or hold Back) and
+start the game again: otherwise it draws a letterboxed 4:3 picture, with black
+bars all round.
 
 It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
 745, an AMD RX 400 or newer, with a driver from 2023 or later.

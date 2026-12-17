@@ -3,5 +3,14 @@
     "id": "bo4",
     "release": "burnout-revenge",
     "xbe_sha256": "89a05bcb93f564d39631438f64f90aa3c34ea4f4ac96ee4b04ba5cf72d7ce258",
-    "disk_gb": 5
+    "disk_gb": 5,
+    "reference": {
+        "pc": "Core i7-4790 (2014) with an SSD",
+        "total": "8 min",
+        "steps": {
+            "llvm-mingw": "10 s", "cmake": "10 s", "unpack": "30 s",
+            "disasm": "2 min 40 s", "func_id": "10 s", "recomp": "2 min 30 s",
+            "compile": "1 min 10 s"
+        }
+    }
 }
