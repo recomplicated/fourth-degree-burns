@@ -35,6 +35,8 @@ for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
 `saves/` says 5 GB, but its files are sparse and take up almost nothing
 (a copy of them may take the full size).
 
+<img width="940" height="648" alt="install" src="https://github.com/user-attachments/assets/b3ea7766-ccd2-4e46-b48c-1f968c85602c" />
+
 The picture is 16:9. For 4:3, turn off Widescreen in the settings menu (F1, or
 hold Back) and start the game again.
 
