@@ -207,9 +207,6 @@ int main(int argc, char **argv)
 
     /* Two pads, for the split-screen mode. */
     xr_default("RECOMP_USB_PADS", "2", 0);
-    /* Mixbins 11 and 12 are the reverb sends, the loudest buckets in a race;
-     * the stereo mixdown has no reverb, and summed dry they clip. */
-    xr_default("RECOMP_APU_MIXBIN_GAINS", "11=0:0,12=0:0", 0);
     /* The environment defaults every game shares (common/'s
      * xr_defaults.c); set any of them yourself to override. */
     xr_defaults_common(headless);
@@ -260,9 +257,10 @@ static int bo4_host_main(void)
      * them and quick-reboots at once. BO4_SAVE_DIR picks another folder
      * (parallel test runs each with their own). */
     const char *save_dir = getenv("BO4_SAVE_DIR");
-    if (!save_dir || !*save_dir)
+    if (!save_dir || !*save_dir) {
         save_dir = BO4_SAVE_DIR;
-    CreateDirectoryA("saves", NULL);
+        CreateDirectoryA("saves", NULL);
+    }
     CreateDirectoryA(save_dir, NULL);
     xbox_path_init(game_dir, save_dir);
     xbox_kernel_bridge_init();
