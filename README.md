@@ -35,9 +35,8 @@ for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
 `saves/` says 5 GB, but its files are sparse and take up almost nothing
 (a copy of them may take the full size).
 
-On a 16:9 screen, turn on Widescreen in the settings menu (F1, or hold Back) and
-start the game again: otherwise it draws a letterboxed 4:3 picture, with black
-bars all round.
+The picture is 16:9. For 4:3, turn off Widescreen in the settings menu (F1, or
+hold Back) and start the game again.
 
 It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
 745, an AMD RX 400 or newer, with a driver from 2023 or later.
