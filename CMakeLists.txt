@@ -31,13 +31,6 @@ add_executable(bo4
 )
 xr_generated_sources(${BO4_GEN_SOURCES})
 xr_windowed(bo4)
-# The exe's icon, from the player's own disc: in a release folder that is
-# game-data/, two levels above source/game.
-set(_bo4_xbe "${CMAKE_CURRENT_SOURCE_DIR}/../../game-data/default.xbe")
-if(NOT EXISTS "${_bo4_xbe}")
-    set(_bo4_xbe "${XR_EXTRACTED_DIR}/bo4/default.xbe")
-endif()
-xr_title_icon(bo4 "${_bo4_xbe}")
 target_include_directories(bo4 PRIVATE ${XR_DEBUG_INCLUDE_DIR})
 
 # The toolkit's umbrella target: every runtime library it builds.
