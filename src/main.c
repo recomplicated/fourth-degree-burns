@@ -40,6 +40,7 @@
 #include "kernel.h"
 #include "xbox_memory_layout.h"
 #include "usb/ohci.h"
+#include "input/keyboard.h"
 #include "xr_debug.h"
 #include "xr_defaults.h"
 #include "xr_host.h"
@@ -167,11 +168,32 @@ static const char *game_dir;
 static char xbe_path[MAX_PATH];
 static int bo4_host_main(void);
 
+/* The keyboard: Burnout 3's layout (third-degree-burns' src/main.c);
+ * settings.ini's [keys] changes it. Up and Down are the d-pad as well as
+ * the throttle and the brake, so they still move through the menus. Esc
+ * stays the settings menu. */
+static const char *const bo4_keys[] = {
+    "right_trigger = W, Up",
+    "left_trigger = S, Down",
+    "left_stick_left = A, Left",
+    "left_stick_right = D, Right",
+    "a = Space",
+    "x = Shift",
+    "y = Ctrl",
+    "b = Backspace",
+    "black = E",
+    "start = Enter",
+    "dpad_up = Up",
+    "dpad_down = Down",
+    NULL
+};
+
 int main(int argc, char **argv)
 {
     unsigned seconds = 0;
     int headless = 0, i;
 
+    xbox_InputKeyboardLayout(bo4_keys);  /* before xr_log_open answers the launcher */
     xr_log_open();
     setvbuf(stdout, NULL, _IONBF, 0);
     setvbuf(stderr, NULL, _IONBF, 0);
