@@ -42,7 +42,7 @@ for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
 
 <img width="940" height="648" alt="install" src="https://github.com/user-attachments/assets/b3ea7766-ccd2-4e46-b48c-1f968c85602c" />
 
-The picture is 16:9. For 4:3, turn off Widescreen in the settings menu (F1, or
+The picture is 16:9. For 4:3, turn off Widescreen in the launcher or the settings menu (Esc, or
 hold Back) and start the game again.
 
 It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
