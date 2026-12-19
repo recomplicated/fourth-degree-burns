@@ -1,4 +1,4 @@
-# How the two mods were found
+# How the mods were found
 
 A breadcrumb trail for anyone writing their own. The mods are in
 `config/mods.ini`; the format and the launcher's Mods tab are described in
@@ -60,11 +60,30 @@ exe's, the file is where it comes from.
    it, so raising it fills the bar faster. The mod patches all four, times
    three.
 
+## Aftertouch five times as strong (code mod)
+
+Nothing named led to the steering, so the code was found by what runs
+during aftertouch:
+
+1. A temporary build, regenerated with every function traced
+   (`--trace-functions`, all of `functions.json`), counted each function's
+   calls in two piles: while the left stick was held down, and the rest.
+   The player held it down only during aftertouch, in four crashes in a
+   race (a hot lap has no aftertouch: it needs opponents).
+2. Of the functions called about once a frame, `sub_00100990` ran 49 times
+   a second with the stick down and about once without. It reads the
+   stick, pushes the wreck by stick direction x 0.04 x a strength, and
+   limits its turn to 0.4 / (1 + another car field) x the same strength.
+3. The strength is car + 0x138C. Its one writer, `sub_001172A0`, copies it
+   from the car's physics block + 0x1F0: "Physics/Aftertouch / Maximum
+   Value" (1.0). The `MEDIUSCAR*.cfg` cars that register it are the race's
+   cars, yours included (traffic registers 25 values, not 138). Nothing
+   else reads it.
+4. `src/aftertouch.c` wraps `sub_00100990` and multiplies the strength for
+   the call. A data mod would need one patch per car in `vdb.bin`.
+
 ## What did not work
 
-- **Aftertouch control.** "Physics/Aftertouch / Maximum Value" belongs to
-  the traffic car types (`VehiclePhysics/MEDIUSCAR*.cfg`), not your car; the
-  player cars register no aftertouch value. Probably code, not traced.
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.
 
 ## Checking a mod

@@ -62,6 +62,11 @@ void bo4_traffic_check(void);                      /* rebalance.c */
 
 void sub_000F56C0(void) { bo4_traffic_check(); }   /* checking a traffic car */
 
+extern void sub_00100990_gen(void);
+void bo4_aftertouch_steer(void);                   /* aftertouch.c */
+
+void sub_00100990(void) { bo4_aftertouch_steer(); } /* steering a wreck */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*
