@@ -43,7 +43,7 @@ exe's, the file is where it comes from.
    `[[0x549178] + 4]`; its virtual slot 76 (vtable +0x130) returns the event
    type (1 Race, 3 Burning Lap, 8 Traffic Attack, 9 Crash; the game compares
    it the same way).
-4. `src/rebalance.c` wraps the check (`recomp_manual.c` calls it instead of
+4. `src/traffic_check.c` wraps the check (`recomp_manual.c` calls it instead of
    `sub_000F56C0_gen`) and raises the threshold for the call only, unless the
    event is Traffic Attack or Crash.
 

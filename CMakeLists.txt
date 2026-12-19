@@ -26,7 +26,7 @@ endif()
 add_executable(bo4
     src/main.c
     src/recomp/recomp_manual.c
-    src/rebalance.c
+    src/traffic_check.c
     src/aftertouch.c
     ${XR_DEBUG_SOURCES}
     ${BO4_GEN_SOURCES}
@@ -55,7 +55,7 @@ if(MSVC)
     target_compile_options(bo4 PRIVATE /W4 /WX- /O2 /bigobj /MP${XR_COMPILE_JOBS})
     # Full debug info for the hand-written code, so a profile or a debugger names its static
     # functions and data too (the generated functions are all public and named anyway).
-    set_source_files_properties(src/main.c src/recomp/recomp_manual.c src/rebalance.c src/aftertouch.c
+    set_source_files_properties(src/main.c src/recomp/recomp_manual.c src/traffic_check.c src/aftertouch.c
         ${XR_DEBUG_SOURCES} PROPERTIES COMPILE_OPTIONS /Z7)
     target_compile_definitions(bo4 PRIVATE _CRT_SECURE_NO_WARNINGS)
     # Fixed image base so guest memory maps at fixed addresses; no ICF so every

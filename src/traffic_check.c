@@ -60,7 +60,7 @@ void bo4_traffic_check(void)
     stock = fn == TYPE_FN_TA || fn == TYPE_FN_CRASH;
     if (fn != logged) {             /* once per event type, not per check */
         logged = fn;
-        fprintf(stderr, "[REBALANCE] event type fn 0x%08X (type %d): traffic "
+        fprintf(stderr, "[TRAFFIC] event type fn 0x%08X (type %d): traffic "
                 "checking %s\n", fn,
                 fn ? (int)(MEM8(fn + 1)) : -1,  /* mov eax, imm32: its low byte */
                 stock ? "kept" : "off");

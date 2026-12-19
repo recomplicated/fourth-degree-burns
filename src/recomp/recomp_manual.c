@@ -58,7 +58,7 @@ extern ptrdiff_t g_xbox_mem_offset;
 /* regen.sh reads this file for the functions written by hand: these call
  * their generated body as sub_X_gen. */
 extern void sub_000F56C0_gen(void);
-void bo4_traffic_check(void);                      /* rebalance.c */
+void bo4_traffic_check(void);                      /* traffic_check.c */
 
 void sub_000F56C0(void) { bo4_traffic_check(); }   /* checking a traffic car */
 
