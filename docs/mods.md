@@ -1,0 +1,75 @@
+# How the two mods were found
+
+A breadcrumb trail for anyone writing their own. The mods are in
+`config/mods.ini`; the format and the launcher's Mods tab are described in
+`common/docs/mods.md`. Addresses are the game's own (US release); on the PC
+they are read at the game's memory base, `g_xbox_mem_offset`.
+
+## Tools
+
+- **The generated C** (`src/recomp/gen`, made by `regen.sh` from your own
+  disc, never committed): search it for an address to see every read and
+  write.
+- **The XBE's strings**: the game ships the names of its tuning values.
+- **The game's tuning table**: about 690 named values, each registered with
+  a name, a category and a `.cfg` path by `sub_001B3B50` (value address,
+  name, category, file, ...). The table is at `[0x4EB090] + 4`: count at
+  +8, entries at +0xC, 32 bytes each (value address at +0, name at +0xC,
+  category at +0x10, file at +0x14). Per-car entries point at a temporary
+  copy, so their address says nothing.
+- **Reading a running game** (read-only, no debugger attached):
+  `cdbX64 -pv -p <pid> -c "df poi(bo4!g_xbox_mem_offset)+0x42A040 L1; qd"`.
+- **A route** to get into a race quickly:
+  `common/tools/routes/route.py play in-game --keep RECOMP_MODS=<id>`,
+  then read the value while the race runs.
+
+## `Data/vdb.bin`
+
+The game's tuned values, loaded at start. It is a flat run of 4-byte values
+(not key and value pairs). Values used per event are copied from it when
+the event loads, so check a value in a race, not in the menus. The exe's own
+defaults are often different: when the race's value differs from the
+exe's, the file is where it comes from.
+
+## No traffic checking in races (code mod)
+
+1. The string "Minimum closing speed to check traffic (MPH)" led to a
+   tuning value at `0x42A040`: 75.
+2. 75.0 occurs once in `vdb.bin`, at 0x20FC. Patched to 3500 (the value the
+   PS2 Burnout Re-Balanced patch uses), traffic checking stopped, but in
+   every mode, Traffic Attack too.
+3. To keep Traffic Attack and Crash, it had to be code. `0x42A040` is read
+   only in `sub_000F56C0`, the check. The current event's mode object is at
+   `[[0x549178] + 4]`; its virtual slot 76 (vtable +0x130) returns the event
+   type (1 Race, 3 Burning Lap, 8 Traffic Attack, 9 Crash; the game compares
+   it the same way).
+4. `src/rebalance.c` wraps the check (`recomp_manual.c` calls it instead of
+   `sub_000F56C0_gen`) and raises the threshold for the call only, unless the
+   event is Traffic Attack or Crash.
+
+## Boost fills three times faster (data mod)
+
+1. "Boost Earning Multiplier" in the tuning table: `0x42B958`, 0.667 in a
+   race. Patching that one value changed nothing in play.
+2. The code reads it as an array: `0x42B948` bar sizes, `0x42B958`
+   multipliers and `0x42B968` boost rates, four each, indexed by the bar's
+   length (x1 to x4). Only the x1 bar had changed.
+3. In `vdb.bin` the four multipliers sit side by side at 0xA31C (0.667, 1,
+   1.5, 2) and the bar sizes at 0xA34C (240, 360, 540, 720).
+4. The code adds a bonus to the multiplier and multiplies a stunt's boost by
+   it, so raising it fills the bar faster. The mod patches all four, times
+   three.
+
+## What did not work
+
+- **Aftertouch control.** "Physics/Aftertouch / Maximum Value" belongs to
+  the traffic car types (`VehiclePhysics/MEDIUSCAR*.cfg`), not your car; the
+  player cars register no aftertouch value. Probably code, not traced.
+- **More boost per takedown.** A takedown adds a bar and fills it anyway.
+
+## Checking a mod
+
+- The log shows `[MODS] <id>: N bytes in 1 place`; `refused` means the
+  original bytes did not match.
+- Read the value in a race with the mod on and off.
+- Play it, in the modes it changes and in those it must leave alone.
