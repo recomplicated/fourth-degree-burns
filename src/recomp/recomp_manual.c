@@ -53,6 +53,15 @@ typedef void (*recomp_func_t)(void);
 extern RECOMP_TLS uint32_t g_eax;
 extern ptrdiff_t g_xbox_mem_offset;
 
+/* ── Wrapped functions ─────────────────────────────────────── */
+
+/* regen.sh reads this file for the functions written by hand: these call
+ * their generated body as sub_X_gen. */
+extern void sub_000F56C0_gen(void);
+void bo4_traffic_check(void);                      /* rebalance.c */
+
+void sub_000F56C0(void) { bo4_traffic_check(); }   /* checking a traffic car */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*
