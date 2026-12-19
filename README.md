@@ -1,57 +1,74 @@
 # Fourth Degree Burns
 
-A native PC build of the original Xbox **Burnout Revenge** (USA,
-Title ID 45410076), produced by statically recompiling the game's
-`default.xbe` with [xboxrecomp](https://github.com/sp00nznet/xboxrecomp)
-(with fixes, on [a fork](https://github.com/rtaranu/xboxrecomp)), drawing
-with the toolkit's Vulkan renderer.
+**Burnout Revenge** for the original Xbox (USA, Title ID 45410076), running
+natively on Windows. You bring your own disc, and setup turns it into a PC
+game: sharp at high resolutions, in widescreen, with a modern controller.
 
-Status: playable in-game.
-
-**[Download the latest release](https://github.com/recomplicated/fourth-degree-burns/releases/latest)**: the zip and how to install it.
+**[Download the latest release](https://github.com/recomplicated/fourth-degree-burns/releases/latest)**
 
 [![Burnout Revenge running on PC](https://img.youtube.com/vi/9xkJSPq9QMs/maxresdefault.jpg)](https://www.youtube.com/watch?v=9xkJSPq9QMs)
-
-It shares its toolkit fork and tools with
-[Third Degree Burns](https://github.com/rtaranu/third-degree-burns)
-(Burnout 3), whose layout it follows.
 
 An unofficial fan project, not affiliated with or endorsed by Electronic
 Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
 
-## No game data in this repository
+## What you need
 
-This repository contains **only original code**. It contains no game
-executables, assets, or recompiled code derived from them. Everyone builds from
-their **own** disc. `.gitignore` excludes disc images, unpacked discs,
-generated C, build output, saves and screenshots. Never force-add any of them.
+- Windows 10 or 11, 64-bit
+- An NVIDIA GTX 900 series, AMD RX 400 or newer, with a graphics driver
+  from 2023 or later
+- Your own Burnout Revenge (USA) disc, as a disc image (.iso)
+- About 5 GB of free space, ideally on an SSD
 
-## Playing: the release download
+## Installing
 
-On 64-bit Windows 10 (1803 or later) or 11, unpack a release zip to its own
-folder on an SSD, start `setup.exe` and choose your disc image (or drag it
-onto the window). It downloads a portable compiler (llvm-mingw), CMake and
-Ninja, about 240 MB, into `build/`, unpacks the disc to `game-data/` and
-builds the game: start it with Play, or with `Burnout Revenge.exe` next to
-`setup.exe`, a small launcher that starts `bin\bo4.exe`.
-Nothing is installed. It takes about 8 minutes on a Core i7-4790 (2014)
-with an SSD, plus the downloads. Allow 5 GB of disk: 2.3 GB for the disc and 1.2 GB
-for `build/`, which can be deleted afterwards. The emulated Xbox hard disk in
-`saves/` says 5 GB, but its files are sparse and take up almost nothing
-(a copy of them may take the full size).
+1. Download the release zip (not GitHub's "Source code" archives, which
+   won't build) and unpack it into a folder of its own.
+2. Start `setup.exe`, browse to your disc image (or drag it onto the window)
+   and press **Install**. Setup builds the game on your PC: about 8 minutes,
+   plus 240 MB of downloads. Nothing is installed outside the folder.
 
-<img width="940" height="648" alt="install" src="https://github.com/user-attachments/assets/b3ea7766-ccd2-4e46-b48c-1f968c85602c" />
+   <img width="736" height="579" alt="Setup, finished" src="https://github.com/user-attachments/assets/81d37bb5-c52d-4d33-9b4f-91c0283e8db7" />
 
-The picture is 16:9. For 4:3, turn off Widescreen in the launcher or the settings menu (Esc, or
-hold Back) and start the game again.
+3. Press **Continue** to open the launcher, pick your settings and press
+   **Play**.
 
-It needs a graphics card with `VK_EXT_extended_dynamic_state3`: an NVIDIA GTX
-745, an AMD RX 400 or newer, with a driver from 2023 or later.
+   <img width="656" height="679" alt="The launcher" src="https://github.com/user-attachments/assets/f1ed1b1d-0643-49af-b228-2f09d36f853a" />
 
-GitHub's "Source code" archives do not build: they lack the submodule and
-the toolkit. `common/tools/release.py` makes the release zip.
+From then on, start the game with `Burnout Revenge.exe` in the folder.
 
-## Building (Windows)
+## Playing
+
+- **Esc**, or holding **Back** on the pad, opens the settings menu. **F1** has
+  sound and rumble.
+- To drive with the keyboard, turn it on in the launcher's **Controls and
+  sound** tab, which lists the keys.
+- Your saves stay in the game's folder. The launcher's **Saves** tab can
+  copy them over from another install or bring back a backup.
+- Something wrong? The launcher's **Help** tab can copy a problem report to
+  paste into an issue.
+- Xbox Live doesn't work, and split screen is untested.
+
+## Updating
+
+Start `setup.exe` again, or press **Update** in the launcher when it says a
+new version is out. Your saves are backed up first, and your settings stay.
+
+Coming from 0.1 or 0.2? Delete the `source` folder, unpack the new zip over
+your install and run `setup.exe`.
+
+## No game data here
+
+This repository holds only original code: no game files, and nothing made
+from them. Everyone builds from their own disc.
+
+## Building it yourself (developers)
+
+Recompiled from the game's `default.xbe` with
+[xboxrecomp](https://github.com/sp00nznet/xboxrecomp), on
+[our fork](https://github.com/recomplicated/xboxrecomp), and drawn with its
+Vulkan renderer. `.gitignore` keeps disc images, unpacked discs, generated C,
+build output and saves out of the repository: never force-add them.
+`common/tools/release.py` makes the release zip.
 
 Requirements: Visual Studio 2022 (C++ workload, CMake), Python 3 with
 `capstone` (`pip install capstone`), Git for Windows (bash), and these next
@@ -62,21 +79,21 @@ workspace/
   fourth-degree-burns/          this repo and its submodule
   xboxrecomp/                   the toolkit: branch integration of the fork
   deps/vulkan/include/          Vulkan-Headers (headers only)
-  deps/imgui/                   Dear ImGui v1.93.0, for the renderer's menu (F1) and panel (F10)
+  deps/imgui/                   Dear ImGui v1.93.0, for the renderer's menus (Esc, F1) and panel (F10)
   extracted/bo4/                your own unpacked disc (default.xbe and data)
 ```
 
 ```
-git clone https://github.com/rtaranu/fourth-degree-burns
+git clone https://github.com/recomplicated/fourth-degree-burns
 git -C fourth-degree-burns submodule update --init
-git clone -b integration https://github.com/rtaranu/xboxrecomp xboxrecomp
+git clone -b integration https://github.com/recomplicated/xboxrecomp xboxrecomp
 git clone https://github.com/KhronosGroup/Vulkan-Headers deps/vulkan
 git clone -b v1.93.0 https://github.com/ocornut/imgui deps/imgui
 git -C xboxrecomp checkout $(cat fourth-degree-burns/TOOLKIT_COMMIT)
 ```
 
 - One submodule, `common`:
-  [xboxrecomp-common](https://github.com/rtaranu/xboxrecomp-common), the regen script,
+  [xboxrecomp-common](https://github.com/recomplicated/xboxrecomp-common), the regen script,
   the CMake setup, the playbook and the debugging tools.
 - `TOOLKIT_COMMIT` pins the toolkit commit; `regen.sh` refuses a different
   one and CMake warns. The last command above checks it out. After
