@@ -48,6 +48,25 @@ From then on, start the game with `Burnout Revenge.exe` in the folder.
   paste into an issue.
 - Xbox Live doesn't work, and split screen is untested.
 
+## Mods
+
+The launcher's **Mods** tab changes how the game plays: tick a mod and it's
+on from your next start. All are off until you choose them.
+
+- **No traffic checking in races.** Hitting traffic going your way wrecks
+  you, just like oncoming traffic. Traffic Attack and Crash play as before.
+  The idea comes from DeimanSt's
+  [Burnout Re-Balanced](https://github.com/DeimanSt/Burnout-Re-Balance) for
+  the PS2.
+- **Boost fills three times faster**, at every bar length.
+- **Aftertouch five times as strong.** After a crash, your wreck steers far
+  harder.
+
+These three are demos, made to be easy to see and feel in play, so boost
+and aftertouch are deliberately strong. Want to write your own?
+[docs/mods.md](docs/mods.md) shows how these were found, and new mods are
+welcome as pull requests.
+
 ## Updating
 
 Start `setup.exe` again, or press **Update** in the launcher when it says a
