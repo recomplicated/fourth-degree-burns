@@ -62,6 +62,8 @@ on from your next start. All are off until you choose them.
 - **Aftertouch five times as strong.** After a crash, your wreck steers far
   harder.
 
+<img width="642" height="672" alt="bo4_mods" src="https://github.com/user-attachments/assets/11656bee-bd4e-426a-9ac9-de2c05520e78" />
+
 These three are demos, made to be easy to see and feel in play, so boost
 and aftertouch are deliberately strong. Want to write your own?
 [docs/mods.md](docs/mods.md) shows how these were found, and new mods are
