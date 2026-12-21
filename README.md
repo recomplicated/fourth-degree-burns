@@ -91,9 +91,9 @@ Vulkan renderer. `.gitignore` keeps disc images, unpacked discs, generated C,
 build output and saves out of the repository: never force-add them.
 `common/tools/release.py` makes the release zip.
 
-Requirements: Visual Studio 2022 (C++ workload, CMake), Python 3 with
-`capstone` (`pip install capstone`), Git for Windows (bash), and these next
-to this folder:
+Requirements: Visual Studio 2022 (C++ workload, CMake), Rust
+([rustup](https://rustup.rs)), Python 3, Git for Windows (bash), and these
+next to this folder:
 
 ```
 workspace/
@@ -145,11 +145,13 @@ The bring-up playbook is `common/docs/playbook/README.md`.
 Measured 2026-12-10 on 16 logical cores, `XR_OPTIMIZE_HUGE` off, toolkit
 ee580359, after a toolkit move that changed the translator: every step of
 `regen.sh` ran, and every generated file and the toolkit runtime were
-recompiled. 24,600 functions, 2,240,876 lines of C in 25 files.
+recompiled. `regen.sh` was timed again on 2026-12-20 with `--disasm`, toolkit
+159b8b19 (disassembler and translator in Rust). 24,600 functions, 2,240,876
+lines of C in 25 files.
 
 | Step | Time |
 |---|---|
-| `./regen.sh` | 1 min 25 s |
+| `./regen.sh` | 28 s |
 | `cmake --build build --config Release --parallel` | 1 min 59 s |
 
 ## License
