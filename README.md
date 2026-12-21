@@ -39,7 +39,7 @@ From then on, start the game with `Burnout Revenge.exe` in the folder.
 ## Playing
 
 - **Esc**, or holding **Back** on the pad, opens the settings menu. **F1** has
-  sound and rumble.
+  options for developers: sound checks and rumble.
 - To drive with the keyboard, turn it on in the launcher's **Controls and
   sound** tab, which lists the keys.
 - Your saves stay in the game's folder. The launcher's **Saves** tab can
