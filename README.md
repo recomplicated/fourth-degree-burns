@@ -24,7 +24,7 @@ Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
 1. Download the release zip (not GitHub's "Source code" archives, which
    won't build) and unpack it into a folder of its own.
 2. Start `setup.exe`, browse to your disc image (or drag it onto the window)
-   and press **Install**. Setup builds the game on your PC: about 8 minutes,
+   and press **Install**. Setup builds the game on your PC: about 3 minutes,
    plus 240 MB of downloads. Nothing is installed outside the folder.
 
    <img width="736" height="579" alt="Setup, finished" src="https://github.com/user-attachments/assets/81d37bb5-c52d-4d33-9b4f-91c0283e8db7" />
