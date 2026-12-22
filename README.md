@@ -19,13 +19,18 @@ Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
 - Your own Burnout Revenge (USA) disc, as a disc image (.iso)
 - About 5 GB of free space, ideally on an SSD
 
+Linux isn't supported yet: setup doesn't work under Proton. Testing it is
+planned.
+
 ## Installing
 
 1. Download the release zip (not GitHub's "Source code" archives, which
    won't build) and unpack it into a folder of its own.
 2. Start `setup.exe`, browse to your disc image (or drag it onto the window)
    and press **Install**. Setup builds the game on your PC: about 3 minutes,
-   plus 240 MB of downloads. Nothing is installed outside the folder.
+   plus 240 MB of downloads. Nothing is installed outside the folder. If
+   Windows warns that `setup.exe` came from the internet, choose **More info**,
+   then **Run anyway**.
 
    <img width="736" height="579" alt="Setup, finished" src="https://github.com/user-attachments/assets/81d37bb5-c52d-4d33-9b4f-91c0283e8db7" />
 
@@ -33,9 +38,9 @@ Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
    **Play**.
 
    <img width="656" height="679" alt="The launcher" src="https://github.com/user-attachments/assets/f1ed1b1d-0643-49af-b228-2f09d36f853a" />
-   <img width="611" height="743" alt="image" src="https://github.com/user-attachments/assets/952689d6-5cb3-4ad0-9214-5110de7cffb9" />
 
-From then on, start the game with `Burnout Revenge.exe` in the folder.
+From then on, start the game with `Burnout Revenge.exe` in the folder. The
+first start prepares the graphics, for about half a minute on an older PC.
 
 ## Playing
 
@@ -43,11 +48,15 @@ From then on, start the game with `Burnout Revenge.exe` in the folder.
   options for developers: sound checks and rumble.
 - To drive with the keyboard, turn it on in the launcher's **Controls and
   sound** tab, which lists the keys.
+- Sound is stereo by default. For surround speakers, choose 5.1 in the
+  launcher's **Controls and sound** tab.
 - Your saves stay in the game's folder. The launcher's **Saves** tab can
   copy them over from another install or bring back a backup.
 - Something wrong? The launcher's **Help** tab can copy a problem report to
   paste into an issue.
-- Xbox Live doesn't work, and split screen is untested.
+- Xbox Live doesn't work.
+
+<img width="611" height="743" alt="The settings menu in the game" src="https://github.com/user-attachments/assets/952689d6-5cb3-4ad0-9214-5110de7cffb9" />
 
 ## Mods
 
@@ -72,8 +81,8 @@ on from your next start. All are off until you choose them.
   run at 60 fps, as races already do, at the same game speed. The biggest
   pileups can still slow down.
 
-<img width="642" height="672" alt="image" src="https://github.com/user-attachments/assets/9b9d8552-0bd8-4799-ad21-8fdb2d1659ce" />
-<img width="608" height="605" alt="image" src="https://github.com/user-attachments/assets/132988fd-82eb-4ca1-a05d-a6d097086c39" />
+<img width="642" height="672" alt="The launcher's Mods tab" src="https://github.com/user-attachments/assets/9b9d8552-0bd8-4799-ad21-8fdb2d1659ce" />
+<img width="608" height="605" alt="The Mods tab in the game's settings menu" src="https://github.com/user-attachments/assets/132988fd-82eb-4ca1-a05d-a6d097086c39" />
 
 Mods are turned on in the launcher. While the game runs, the Esc menu's Mods
 tab lists the ones that are on, with a box for each number a mod lets you tune;
