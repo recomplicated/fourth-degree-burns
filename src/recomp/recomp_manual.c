@@ -72,6 +72,11 @@ void bo4_unlock_vehicles(void);                    /* vehicle_unlock.c */
 
 void sub_0003BB10(void) { bo4_unlock_vehicles(); } /* what a profile has unlocked */
 
+extern void sub_00015980_gen(void);
+void bo4_car_detail(void);                         /* car_detail.c */
+
+void sub_00015980(void) { bo4_car_detail(); }      /* setting up a race's drawing */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*

@@ -95,6 +95,21 @@ during aftertouch:
    `src/vehicle_unlock.c` sets both bytes before it. The game saves them,
    so the vehicles stay unlocked without the mod.
 
+## Detailed cars farther away (code mod)
+
+1. The car and traffic drawing (`sub_001AEC00`, `sub_001A70D0`) compare the
+   squared distance to the camera with a few globals. `sub_00015980` sets
+   them when a race loads.
+2. Race cars have four models, changing at 15, 30 and 60 (`0x556E08`,
+   `0x556E0C`, `0x556E10`); traffic three, changing at 20 and 80
+   (`0x556E14`, `0x556E18`). Wrecked traffic uses the same two.
+3. `src/car_detail.c` multiplies them after `sub_00015980` by its value
+   `distance` (3 by default; a change in the Mods tab applies from the next
+   race). Traffic stops being drawn at 275 (`0x6C1E50`, squared): not changed.
+4. The track is different: it has no such distance. Sections up to 4 away
+   have a detailed model, those up to 8 a simple one, and each section
+   carries a ready-made list of what can be seen from it.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.
