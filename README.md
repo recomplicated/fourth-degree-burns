@@ -88,10 +88,8 @@ Mods are turned on in the launcher. While the game runs, the Esc menu's Mods
 tab lists the ones that are on, with a box for each number a mod lets you tune;
 it is kept for the next start.
 
-The first two are demos, made to be easy to see and feel in play, so boost is
-deliberately strong. Want to write your own?
-[docs/mods.md](docs/mods.md) shows how these were found, and new mods are
-welcome as pull requests.
+Want to write your own? [docs/mods.md](docs/mods.md) shows how these were found,
+and new mods are welcome as pull requests.
 
 ## Updating
 
