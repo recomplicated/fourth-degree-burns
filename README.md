@@ -33,6 +33,7 @@ Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
    **Play**.
 
    <img width="656" height="679" alt="The launcher" src="https://github.com/user-attachments/assets/f1ed1b1d-0643-49af-b228-2f09d36f853a" />
+   <img width="611" height="743" alt="image" src="https://github.com/user-attachments/assets/952689d6-5cb3-4ad0-9214-5110de7cffb9" />
 
 From then on, start the game with `Burnout Revenge.exe` in the folder.
 
@@ -71,7 +72,8 @@ on from your next start. All are off until you choose them.
   run at 60 fps, as races already do, at the same game speed. The biggest
   pileups can still slow down.
 
-<img width="642" height="672" alt="bo4_mods" src="https://github.com/user-attachments/assets/11656bee-bd4e-426a-9ac9-de2c05520e78" />
+<img width="642" height="672" alt="image" src="https://github.com/user-attachments/assets/9b9d8552-0bd8-4799-ad21-8fdb2d1659ce" />
+<img width="608" height="605" alt="image" src="https://github.com/user-attachments/assets/132988fd-82eb-4ca1-a05d-a6d097086c39" />
 
 Mods are turned on in the launcher. While the game runs, the Esc menu's Mods
 tab lists the ones that are on, with a box for each number a mod lets you tune;
