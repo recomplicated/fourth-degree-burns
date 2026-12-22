@@ -82,6 +82,16 @@ void bo4_speed_shake(void);                        /* speed_shake.c */
 
 void sub_00155340(void) { bo4_speed_shake(); }     /* camera shake at high speed */
 
+extern void sub_000201A0_gen(void);
+void bo4_frame_rate(void);                         /* frame_rate.c */
+
+void sub_000201A0(void) { bo4_frame_rate(); }      /* full or half frame rate */
+
+extern void sub_00015100_gen(void);
+void bo4_frame_present(void);                      /* frame_rate.c */
+
+void sub_00015100(void) { bo4_frame_present(); }   /* each frame's present interval */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*

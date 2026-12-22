@@ -123,6 +123,23 @@ during aftertouch:
 3. `src/speed_shake.c` raises the share for the call, so the build-up never
    starts. The other types are started elsewhere and still play, the kick too.
 
+## 60 fps everywhere (code mod)
+
+Races run at 60 fps; the rest of the game at 30.
+
+1. `sub_000201A0` is the frame-rate switch, called as the screen changes: al
+   set is half the display's rate. It sets the step the game advances by each
+   frame (`0x4EDF78`) and D3D's present interval (`0x86DC7C`) together, so the
+   game keeps its speed at either rate. Startup and the menus ask for half
+   (from `0x12DF5`), a race for full (from `0x1335C`).
+2. With that alone, split screen stayed at 30. It has the full rate's step, but
+   `sub_00015100` sets the present interval every frame from a flag, `0x549197`
+   (the game's state + 0x5B297). Split screen sets it as a race starts
+   (`sub_0001F210`); takedown cameras and Crash events use it too.
+3. `src/frame_rate.c` asks for the full rate in the first and clears the flag
+   before the second. One switch for all of it: the game itself is not made
+   any lighter, so the biggest pileups drop below 60 on slower PCs.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.

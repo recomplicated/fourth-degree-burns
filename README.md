@@ -67,6 +67,9 @@ on from your next start. All are off until you choose them.
   models much farther off, where it is harder to see: three times as far by
   default, tunable in the game's Esc menu.
 - **No screen shake at high speed.** Crashes and hits still shake the camera.
+- **60 fps everywhere.** Menus, split screen, takedown cameras and Crash events
+  run at 60 fps, as races already do, at the same game speed. The biggest
+  pileups can still slow down.
 
 <img width="642" height="672" alt="bo4_mods" src="https://github.com/user-attachments/assets/11656bee-bd4e-426a-9ac9-de2c05520e78" />
 
