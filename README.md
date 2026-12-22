@@ -61,6 +61,8 @@ on from your next start. All are off until you choose them.
 - **Boost fills three times faster**, at every bar length.
 - **Stronger aftertouch.** After a crash, your wreck steers harder: twice as
   hard by default, tunable in the game's Esc menu.
+- **Burnout 3 car and Madden van unlocked**, without a save from either
+  game. They stay in your profile if you turn the mod off again.
 
 <img width="642" height="672" alt="bo4_mods" src="https://github.com/user-attachments/assets/11656bee-bd4e-426a-9ac9-de2c05520e78" />
 

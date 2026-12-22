@@ -83,6 +83,18 @@ during aftertouch:
    the call, by its value `strength` (2 by default; the Mods tab changes it at
    once). A data mod would need one patch per car in `vdb.bin`.
 
+## Burnout 3 car and Madden van unlocked (code mod)
+
+1. The game must look for the other games' saves by title ID. Burnout 3's
+   (`0x4541005B`) and Madden's (`0x45410075`) each have a function that does
+   (`sub_001BAAF0`, `sub_001BAB40`), called while a profile is made.
+2. On a hit they set a byte in the profile, +0x4C4 for Burnout 3 and +0x4C5
+   for Madden, and call `sub_0003BB10`, which works out everything the
+   profile has unlocked. Both vehicles are on the disc.
+3. `sub_0003BB10` also runs when a profile is loaded, so
+   `src/vehicle_unlock.c` sets both bytes before it. The game saves them,
+   so the vehicles stay unlocked without the mod.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.

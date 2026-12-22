@@ -67,6 +67,11 @@ void bo4_aftertouch_steer(void);                   /* aftertouch.c */
 
 void sub_00100990(void) { bo4_aftertouch_steer(); } /* steering a wreck */
 
+extern void sub_0003BB10_gen(void);
+void bo4_unlock_vehicles(void);                    /* vehicle_unlock.c */
+
+void sub_0003BB10(void) { bo4_unlock_vehicles(); } /* what a profile has unlocked */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*
