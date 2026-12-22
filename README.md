@@ -32,12 +32,12 @@ planned.
    Windows warns that `setup.exe` came from the internet, choose **More info**,
    then **Run anyway**.
 
-   <img width="736" height="579" alt="Setup, finished" src="https://github.com/user-attachments/assets/81d37bb5-c52d-4d33-9b4f-91c0283e8db7" />
+<img width="722" height="725" alt="setup" src="https://github.com/user-attachments/assets/f4a417d0-46ed-4495-82e9-f2946632f8f2" />
 
 3. Press **Continue** to open the launcher, pick your settings and press
    **Play**.
 
-   <img width="656" height="679" alt="The launcher" src="https://github.com/user-attachments/assets/f1ed1b1d-0643-49af-b228-2f09d36f853a" />
+<img width="642" height="672" alt="launcher" src="https://github.com/user-attachments/assets/c38a42f1-c916-4a9d-8ed7-63e1022dc6e2" />
 
 From then on, start the game with `Burnout Revenge.exe` in the folder. The
 first start prepares the graphics, for about half a minute on an older PC.
