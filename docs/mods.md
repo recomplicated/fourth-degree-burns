@@ -60,7 +60,7 @@ exe's, the file is where it comes from.
    it, so raising it fills the bar faster. The mod patches all four, times
    three.
 
-## Aftertouch five times as strong (code mod)
+## Stronger aftertouch (code mod)
 
 Nothing named led to the steering, so the code was found by what runs
 during aftertouch:
@@ -80,7 +80,8 @@ during aftertouch:
    cars, yours included (traffic registers 25 values, not 138). Nothing
    else reads it.
 4. `src/aftertouch.c` wraps `sub_00100990` and multiplies the strength for
-   the call. A data mod would need one patch per car in `vdb.bin`.
+   the call, by its value `strength` (2 by default; the Mods tab changes it at
+   once). A data mod would need one patch per car in `vdb.bin`.
 
 ## What did not work
 

@@ -59,13 +59,17 @@ on from your next start. All are off until you choose them.
   [Burnout Re-Balanced](https://github.com/DeimanSt/Burnout-Re-Balance) for
   the PS2.
 - **Boost fills three times faster**, at every bar length.
-- **Aftertouch five times as strong.** After a crash, your wreck steers far
-  harder.
+- **Stronger aftertouch.** After a crash, your wreck steers harder: twice as
+  hard by default, tunable in the game's Esc menu.
 
 <img width="642" height="672" alt="bo4_mods" src="https://github.com/user-attachments/assets/11656bee-bd4e-426a-9ac9-de2c05520e78" />
 
-These three are demos, made to be easy to see and feel in play, so boost
-and aftertouch are deliberately strong. Want to write your own?
+Mods are turned on in the launcher. While the game runs, the Esc menu's Mods
+tab lists the ones that are on, with a box for each number a mod lets you tune;
+it is kept for the next start.
+
+The first two are demos, made to be easy to see and feel in play, so boost is
+deliberately strong. Want to write your own?
 [docs/mods.md](docs/mods.md) shows how these were found, and new mods are
 welcome as pull requests.
 
