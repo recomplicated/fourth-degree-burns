@@ -110,6 +110,19 @@ during aftertouch:
    have a detailed model, those up to 8 a simple one, and each section
    carries a ready-made list of what can be seen from it.
 
+## No screen shake at high speed (code mod)
+
+1. All the camera's shakes are one effect with 13 types, updated by
+   `sub_0014B850` and started by `sub_0014B5F0` (ecx = the type). Its callers
+   show what starts each type.
+2. `sub_00155340` runs every frame. Once boost has been held for 3 seconds
+   (`0x42B8CC`) it compares the car's speed with its top speed (car +
+   0x1364, MPH) times a share, 0.75 at `0x42B8C4`. Above it, type 11 builds
+   up over five seconds. Logged in a race: nothing else shakes the camera at
+   speed, except a one-second kick (type 3) as each boost starts.
+3. `src/speed_shake.c` raises the share for the call, so the build-up never
+   starts. The other types are started elsewhere and still play, the kick too.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.

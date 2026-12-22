@@ -77,6 +77,11 @@ void bo4_car_detail(void);                         /* car_detail.c */
 
 void sub_00015980(void) { bo4_car_detail(); }      /* setting up a race's drawing */
 
+extern void sub_00155340_gen(void);
+void bo4_speed_shake(void);                        /* speed_shake.c */
+
+void sub_00155340(void) { bo4_speed_shake(); }     /* camera shake at high speed */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*

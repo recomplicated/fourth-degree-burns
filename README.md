@@ -66,6 +66,7 @@ on from your next start. All are off until you choose them.
 - **Detailed cars farther away.** Cars and traffic change to their simpler
   models much farther off, where it is harder to see: three times as far by
   default, tunable in the game's Esc menu.
+- **No screen shake at high speed.** Crashes and hits still shake the camera.
 
 <img width="642" height="672" alt="bo4_mods" src="https://github.com/user-attachments/assets/11656bee-bd4e-426a-9ac9-de2c05520e78" />
 
