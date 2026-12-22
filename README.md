@@ -48,13 +48,17 @@ cards are untested on Linux, so
 [tell us](https://github.com/recomplicated/fourth-degree-burns/issues) how it
 goes.
 
-1. Unpack the release zip into a folder of its own.
-2. In Steam, choose **Games**, **Add a Non-Steam Game**, and add `setup.exe`.
-   In its **Properties**, under **Compatibility**, choose a Proton version.
-3. Start it from Steam and install as above. **Browse** shows your Linux
-   folders on drive `Z:`.
-4. Add `Burnout Revenge.exe` to Steam the same way, with the same Proton
-   version, and play from there. Setup makes no desktop shortcut on Linux.
+1. Have Steam, with a Proton version installed (**Library**, **Tools**).
+2. Unpack the release zip into a folder of its own and start `setup-linux.sh`.
+   If a text editor opens instead, right-click it and choose to run it, or run
+   it in a terminal.
+3. Install as above. **Browse** shows your Linux folders on drive `Z:`.
+4. Press **Finish**: Burnout Revenge is now in your Steam library. Play from
+   there, and update it with the launcher's **Update** button.
+
+If it doesn't show up in Steam, choose **Games**, **Add a Non-Steam Game**, and
+add `Burnout Revenge.exe`. If Steam won't start it, choose a Proton version in
+its **Properties**, under **Compatibility**.
 
 ## Playing
 
