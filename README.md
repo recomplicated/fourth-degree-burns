@@ -1,8 +1,9 @@
 # Fourth Degree Burns
 
 **Burnout Revenge** for the original Xbox (USA, Title ID 45410076), running
-natively on Windows. You bring your own disc, and setup turns it into a PC
-game: sharp at high resolutions, in widescreen, with a modern controller.
+natively on Windows, and on Linux through Proton. You bring your own disc,
+and setup turns it into a PC game: sharp at high resolutions, in widescreen,
+with a modern controller.
 
 **[Download the latest release](https://github.com/recomplicated/fourth-degree-burns/releases/latest)**
 
@@ -13,14 +14,11 @@ Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
 
 ## What you need
 
-- Windows 10 or 11, 64-bit
+- Windows 10 or 11, 64-bit, or [Linux with Proton](#linux)
 - An NVIDIA GTX 900 series, AMD RX 400 or newer, with a graphics driver
   from 2023 or later
 - Your own Burnout Revenge (USA) disc, as a disc image (.iso)
 - About 5 GB of free space, ideally on an SSD
-
-Linux isn't supported yet: setup doesn't work under Proton. Testing it is
-planned.
 
 ## Installing
 
@@ -41,6 +39,22 @@ planned.
 
 From then on, start the game with `Burnout Revenge.exe` in the folder. The
 first start prepares the graphics, for about half a minute on an older PC.
+
+## Linux
+
+Setup and the game run under Steam's Proton. This is new: so far it's tested
+on one PC, an AMD RX 480 with Bazzite. Steam Deck, newer AMD, NVIDIA and Intel
+cards are untested on Linux, so
+[tell us](https://github.com/recomplicated/fourth-degree-burns/issues) how it
+goes.
+
+1. Unpack the release zip into a folder of its own.
+2. In Steam, choose **Games**, **Add a Non-Steam Game**, and add `setup.exe`.
+   In its **Properties**, under **Compatibility**, choose a Proton version.
+3. Start it from Steam and install as above. **Browse** shows your Linux
+   folders on drive `Z:`.
+4. Add `Burnout Revenge.exe` to Steam the same way, with the same Proton
+   version, and play from there. Setup makes no desktop shortcut on Linux.
 
 ## Playing
 
