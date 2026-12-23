@@ -92,6 +92,16 @@ void bo4_frame_present(void);                      /* frame_rate.c */
 
 void sub_00015100(void) { bo4_frame_present(); }   /* each frame's present interval */
 
+extern void sub_001527B0_gen(void);
+void bo4_camera_start(void);                       /* chase_camera.c */
+
+void sub_001527B0(void) { bo4_camera_start(); }    /* the chase camera's first frame */
+
+extern void sub_00152CC0_gen(void);
+void bo4_camera_follow(void);                      /* chase_camera.c */
+
+void sub_00152CC0(void) { bo4_camera_follow(); }   /* the chase camera, each frame */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*

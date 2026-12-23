@@ -98,6 +98,8 @@ on from your next start. All are off until you choose them.
 - **60 fps everywhere.** Menus, split screen, takedown cameras and Crash events
   run at 60 fps, as races already do, at the same game speed. The biggest
   pileups can still slow down.
+- **Higher chase camera.** A better view of the road ahead. Height, distance
+  and tilt are tunable in the game's Esc menu.
 
 <img width="642" height="672" alt="The launcher's Mods tab" src="https://github.com/user-attachments/assets/9b9d8552-0bd8-4799-ad21-8fdb2d1659ce" />
 <img width="608" height="605" alt="The Mods tab in the game's settings menu" src="https://github.com/user-attachments/assets/132988fd-82eb-4ca1-a05d-a6d097086c39" />

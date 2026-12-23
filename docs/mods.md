@@ -140,6 +140,22 @@ Races run at 60 fps; the rest of the game at 30.
    before the second. One switch for all of it: the game itself is not made
    any lighter, so the biggest pileups drop below 60 on slower PCs.
 
+## Higher chase camera (code mod)
+
+1. The names "Camera/Follow", "Camera/Bumper" and "Camera/Look Back" in the
+   tuning table are per car, so their addresses there say nothing. The code
+   that registers them, `sub_00143580`, fills an array at `[0x493378]`:
+   0x1B0 bytes for each car, found by the car's ID (`sub_00143400`).
+2. In it, "Camera/Follow" is at +0x60: the camera's offset from the car (+0x64
+   height, +0x68 distance, negative behind) and, at +0x90, how far it looks
+   down in degrees. For one race car: 1.25, -6.45 and 1.3.
+3. Written into a running race, a height one higher raised the camera at once,
+   with the car sliding off the bottom of the picture: the height does not
+   turn the camera. Six degrees more tilt brought the car back.
+4. `sub_001527B0` places the camera on its first frame, `sub_00152CC0` on every
+   frame after; both read the values through [camera + 0x14]. Crash cameras read
+   the same ones, so `src/chase_camera.c` adds to them for those two calls only.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.

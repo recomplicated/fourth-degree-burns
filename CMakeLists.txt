@@ -32,6 +32,7 @@ add_executable(bo4
     src/car_detail.c
     src/speed_shake.c
     src/frame_rate.c
+    src/chase_camera.c
     ${XR_DEBUG_SOURCES}
     ${BO4_GEN_SOURCES}
 )
@@ -60,7 +61,7 @@ if(MSVC)
     # Full debug info for the hand-written code, so a profile or a debugger names its static
     # functions and data too (the generated functions are all public and named anyway).
     set_source_files_properties(src/main.c src/recomp/recomp_manual.c src/traffic_check.c src/aftertouch.c
-        src/vehicle_unlock.c src/car_detail.c src/speed_shake.c src/frame_rate.c
+        src/vehicle_unlock.c src/car_detail.c src/speed_shake.c src/frame_rate.c src/chase_camera.c
         ${XR_DEBUG_SOURCES} PROPERTIES COMPILE_OPTIONS /Z7)
     target_compile_definitions(bo4 PRIVATE _CRT_SECURE_NO_WARNINGS)
     # Fixed image base so guest memory maps at fixed addresses; no ICF so every
