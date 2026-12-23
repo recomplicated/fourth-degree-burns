@@ -44,9 +44,9 @@ first start prepares the graphics, for about half a minute on an older PC.
 
 Setup and the game run under Steam's Proton. This is new: so far it's tested
 on one PC, an AMD RX 480 with Bazzite. Steam Deck, newer AMD, NVIDIA and Intel
-cards are untested on Linux, so
-[tell us](https://github.com/recomplicated/fourth-degree-burns/issues) how it
-goes.
+cards are untested on Linux:
+[reports are welcome](https://github.com/recomplicated/fourth-degree-burns/issues),
+good or bad.
 
 1. Have Steam, with a Proton version installed (**Library**, **Tools**).
 2. Unpack the release zip into a folder of its own and start `setup-linux.sh`.
@@ -61,7 +61,8 @@ add `Burnout Revenge.exe`. If Steam won't start it, choose a Proton version in
 its **Properties**, under **Compatibility**.
 
 With the Flatpak version of Steam, setup ends with two steps to do yourself: let
-Steam open the game's folder, and add the game to Steam. It shows you how.
+Steam open the game's folder, and add the game to Steam. It shows you how. Not
+tried on a real Flatpak Steam yet.
 
 ## Playing
 
@@ -116,8 +117,9 @@ and new mods are welcome as pull requests.
 
 ## Updating
 
-Start `setup.exe` again, or press **Update** in the launcher when it says a
-new version is out. Your saves are backed up first, and your settings stay.
+Press **Update** in the launcher when it says a new version is out, or start
+setup again: `setup.exe` on Windows, `setup-linux.sh` on Linux. Your saves are
+backed up first, and your settings stay.
 
 Coming from 0.1 or 0.2? Delete the `source` folder, unpack the new zip over
 your install and run `setup.exe`.
@@ -131,7 +133,7 @@ from them. Everyone builds from their own disc.
 
 Recompiled from the game's `default.xbe` with
 [xboxrecomp](https://github.com/sp00nznet/xboxrecomp), on
-[our fork](https://github.com/recomplicated/xboxrecomp), and drawn with its
+[a fork of it](https://github.com/recomplicated/xboxrecomp), and drawn with its
 Vulkan renderer. `.gitignore` keeps disc images, unpacked discs, generated C,
 build output and saves out of the repository: never force-add them.
 `common/tools/release.py` makes the release zip.
