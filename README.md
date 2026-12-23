@@ -60,6 +60,9 @@ If it doesn't show up in Steam, choose **Games**, **Add a Non-Steam Game**, and
 add `Burnout Revenge.exe`. If Steam won't start it, choose a Proton version in
 its **Properties**, under **Compatibility**.
 
+With the Flatpak version of Steam, setup ends with two steps to do yourself: let
+Steam open the game's folder, and add the game to Steam. It shows you how.
+
 ## Playing
 
 - **Esc**, or holding **Back** on the pad, opens the settings menu. **F1** has
