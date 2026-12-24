@@ -67,7 +67,7 @@ tried on a real Flatpak Steam yet.
 ## Playing
 
 - **Esc**, or holding **Back** on the pad, opens the settings menu. **F1** has
-  options for developers: sound checks and rumble.
+  options for developers: sound checks, rumble, the frame rate and frame capture.
 - To drive with the keyboard, turn it on in the launcher's **Controls and
   sound** tab, which lists the keys.
 - Sound is stereo by default. For surround speakers, choose 5.1 in the
