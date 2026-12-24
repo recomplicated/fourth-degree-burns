@@ -102,6 +102,16 @@ void bo4_camera_follow(void);                      /* chase_camera.c */
 
 void sub_00152CC0(void) { bo4_camera_follow(); }   /* the chase camera, each frame */
 
+extern void sub_00156790_gen(void);
+void bo4_retry_path(void);                         /* crash_retry_camera.c */
+
+void sub_00156790(void) { bo4_retry_path(); }      /* the camera's path back to a Crash start */
+
+extern void sub_00155F30_gen(void);
+void bo4_retry_move(void);                         /* crash_retry_camera.c */
+
+void sub_00155F30(void) { bo4_retry_move(); }      /* the same from close by, in one move */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*

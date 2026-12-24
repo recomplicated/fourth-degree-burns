@@ -156,6 +156,24 @@ Races run at 60 fps; the rest of the game at 30.
    frame after; both read the values through [camera + 0x14]. Crash cameras read
    the same ones, so `src/chase_camera.c` adds to them for those two calls only.
 
+## Faster Crash retries (code mod)
+
+1. The Crash mode's update, `sub_00027D80`, is a list of states (mode + 0x330).
+   A retry starts a camera behaviour with message 0x2C, and state 8 waits for
+   that behaviour to end before the event is set up again. The same behaviour
+   plays the event's intro, with message 0x2A.
+2. The behaviour's handler, `sub_00155D70`, leads to `sub_001563D0`, which flies
+   the camera to the start: along the intro's path, reversed (`sub_00156790`), or
+   in one move when it is close (`sub_00155F30`).
+3. Both give the flight 0.025 s for each metre (40 m/s), the path one second
+   more at its end. The constant, `0x407A18`, has 24 readers, so it is not the
+   place to change it.
+4. The path's keys are at behaviour + 0x74 (0x20 bytes each, the time first,
+   their count at + 0x68); the one move's time is at the camera director +
+   0x1DEC. `src/crash_retry_camera.c` divides them by its value `speed` (3 by default)
+   once they are set, for message 0x2C only.
+5. More than 300 from the path, the game does not fly at all.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.

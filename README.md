@@ -104,6 +104,8 @@ on from your next start. All are off until you choose them.
   pileups can still slow down.
 - **Higher chase camera.** A better view of the road ahead. Height, distance
   and tilt are tunable in the game's Esc menu.
+- **Faster Crash retries.** The camera flies back to the start three times as
+  fast by default, tunable in the game's Esc menu.
 
 <img width="642" height="672" alt="The launcher's Mods tab" src="https://github.com/user-attachments/assets/9b9d8552-0bd8-4799-ad21-8fdb2d1659ce" />
 <img width="608" height="605" alt="The Mods tab in the game's settings menu" src="https://github.com/user-attachments/assets/132988fd-82eb-4ca1-a05d-a6d097086c39" />
