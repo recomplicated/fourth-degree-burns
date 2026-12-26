@@ -4,6 +4,7 @@
     "release": "burnout-revenge",
     "xbe_sha256": "89a05bcb93f564d39631438f64f90aa3c34ea4f4ac96ee4b04ba5cf72d7ce258",
     "disk_gb": 5,
+    "textures": {"mb": 1800, "time": "about 1 minute on a GeForce RTX 3080, 4 on a Radeon RX 480"},
     "reference": {
         "pc": "Core i7-4790 (2014) with an SSD",
         "total": "3 min",

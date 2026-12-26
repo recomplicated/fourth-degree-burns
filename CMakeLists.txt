@@ -78,3 +78,4 @@ set_target_properties(bo4 PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY_RELEASE "${BO4_BIN_DIR}"
     RUNTIME_OUTPUT_DIRECTORY_DEBUG   "${BO4_BIN_DIR}"
 )
+xr_textures(bo4 tools/textures/main.c)
