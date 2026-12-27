@@ -129,7 +129,7 @@ on from your next start. All are off until you choose them.
 - **Kilometres per hour.** Speeds in KPH and distances in kilometres and
   metres, the game's own metric units.
 
-<img width="642" height="672" alt="The launcher's Mods tab" src="https://github.com/user-attachments/assets/7fd35936-7e10-4552-8643-1013f1bcfb12" />
+<img width="642" height="672" alt="image" src="https://github.com/user-attachments/assets/95a003b7-9d60-4f8e-a90d-7b4e04d4260b" />
 <img width="608" height="605" alt="The Mods tab in the game's settings menu" src="https://github.com/user-attachments/assets/132988fd-82eb-4ca1-a05d-a6d097086c39" />
 
 Mods are turned on in the launcher. While the game runs, the Esc menu's Mods
