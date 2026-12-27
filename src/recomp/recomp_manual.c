@@ -112,6 +112,37 @@ void bo4_retry_move(void);                         /* crash_retry_camera.c */
 
 void sub_00155F30(void) { bo4_retry_move(); }      /* the same from close by, in one move */
 
+/* The functions that pick MPH or KPH, miles or km, by the game's language. */
+void bo4_metric_units(void (*game)(void));         /* metric_units.c */
+
+extern void sub_00068F10_gen(void);
+extern void sub_00069360_gen(void);
+extern void sub_0006D720_gen(void);
+extern void sub_0006EE70_gen(void);
+extern void sub_0006F1D0_gen(void);
+extern void sub_00077230_gen(void);
+extern void sub_000775A0_gen(void);
+extern void sub_000853B0_gen(void);
+extern void sub_00085450_gen(void);
+extern void sub_0008F560_gen(void);
+extern void sub_0009C340_gen(void);
+extern void sub_0009EDD0_gen(void);
+extern void sub_00177A10_gen(void);
+
+void sub_00068F10(void) { bo4_metric_units(sub_00068F10_gen); }   /* a speed's label */
+void sub_00069360(void) { bo4_metric_units(sub_00069360_gen); }   /* that speed */
+void sub_0006D720(void) { bo4_metric_units(sub_0006D720_gen); }   /* a distance counter's start */
+void sub_0006EE70(void) { bo4_metric_units(sub_0006EE70_gen); }   /* its update */
+void sub_0006F1D0(void) { bo4_metric_units(sub_0006F1D0_gen); }   /* its reading */
+void sub_00077230(void) { bo4_metric_units(sub_00077230_gen); }   /* the speedometer's label */
+void sub_000775A0(void) { bo4_metric_units(sub_000775A0_gen); }   /* the speedometer's number */
+void sub_000853B0(void) { bo4_metric_units(sub_000853B0_gen); }   /* a distance in feet or metres */
+void sub_00085450(void) { bo4_metric_units(sub_00085450_gen); }   /* the same, miles or km when long */
+void sub_0008F560(void) { bo4_metric_units(sub_0008F560_gen); }   /* a speed kept for display */
+void sub_0009C340(void) { bo4_metric_units(sub_0009C340_gen); }   /* a speed with its label */
+void sub_0009EDD0(void) { bo4_metric_units(sub_0009EDD0_gen); }   /* a speed with its label */
+void sub_00177A10(void) { bo4_metric_units(sub_00177A10_gen); }   /* a speed kept for display */
+
 /* ── Manual function overrides ─────────────────────────────── */
 
 /*

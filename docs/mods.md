@@ -174,6 +174,22 @@ Races run at 60 fps; the rest of the game at 30.
    once they are set, for message 0x2C only.
 5. More than 300 from the path, the game does not fly at all.
 
+## Kilometres per hour (code mod)
+
+1. The XBE has "KPH" beside "MPH", and `HUDUnitKilometres` beside
+   `HUDUnitMiles`; the US disc's `MainUS.bin` has the text for all of them.
+2. The code that uses them compares `0x475CAC`, the language: 0 (UK English)
+   and 1 (US English) take MPH, miles and feet, anything else KPH, km and
+   metres, with the numbers converted (3.6 from metres per second).
+3. `sub_0001EE30` sets it from the console's language, but the US game then
+   sets it to 1 (`sub_00016610`), so a console's setting changes nothing.
+4. It cannot just be changed: the text's file is chosen by language and the
+   US disc has only the English one, and online play reads it too. Thirteen
+   functions read it only for the units; `src/metric_units.c` shows them 2 for
+   the call and puts it back.
+5. The speedometer's label is chosen when it is made and its number every
+   frame, so the mod is on or off from the start.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.
