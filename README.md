@@ -72,9 +72,6 @@ tried on a real Flatpak Steam yet.
   sound** tab, which lists the keys.
 - Sound is stereo by default. For surround speakers, choose 5.1 in the
   launcher's **Controls and sound** tab.
-- **Upscaled textures** (experimental) make roads, cars and signs clearer up
-  close. Create them in the launcher's **Textures** tab: a few minutes and
-  1.8 GB, once. **F7** turns them on or off while you play.
 - Your saves stay in the game's folder. The launcher's **Saves** tab can
   copy them over from another install or bring back a backup.
 - Something wrong? The launcher's **Help** tab can copy a problem report to
@@ -82,6 +79,26 @@ tried on a real Flatpak Steam yet.
 - Xbox Live doesn't work.
 
 <img width="611" height="743" alt="The settings menu in the game" src="https://github.com/user-attachments/assets/952689d6-5cb3-4ad0-9214-5110de7cffb9" />
+
+## Upscaled textures
+
+Roads, cars, signs and the on-screen text look clearer up close, with the
+game's textures at twice their size. This is experimental, and off until you
+create them:
+
+1. Open the launcher's **Textures** tab and press **Create**. It takes about
+   1 minute on an RTX 3080 or 4 on an RX 480, and 1.8 GB of disk space.
+2. Press **Play**. **F7** turns them on or off while you play.
+
+<img width="400" alt="The Textures tab before: press Create" src="https://github.com/user-attachments/assets/bb503eed-c789-4b9d-80c5-2ad42516f3c3" /> <img width="400" alt="The Textures tab when the textures are ready" src="https://github.com/user-attachments/assets/efa1d00b-97f7-41e3-b322-1abeb2696bc3" />
+
+They are created on your PC, from your own copy of the game, and use up to 1 GB
+of graphics memory while you play.
+
+Close-ups at 5x resolution. Left: original. Right: upscaled.
+
+<img width="800" alt="Car grille, fence, shop signs and road: original on the left, upscaled on the right" src="https://github.com/user-attachments/assets/31e13045-d6f3-4946-bf0a-8bf7de3f0f07" />
+<img width="800" alt="On-screen text, button prompts, medal and counter: original on the left, upscaled on the right" src="https://github.com/user-attachments/assets/938d78eb-f837-4ed3-acb0-9e5bf8e77769" />
 
 ## Mods
 
