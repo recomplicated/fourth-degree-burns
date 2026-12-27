@@ -72,6 +72,9 @@ tried on a real Flatpak Steam yet.
   sound** tab, which lists the keys.
 - Sound is stereo by default. For surround speakers, choose 5.1 in the
   launcher's **Controls and sound** tab.
+- **Upscaled textures** (experimental) make roads, cars and signs clearer up
+  close. Create them in the launcher's **Textures** tab: a few minutes and
+  1.8 GB, once. **F7** turns them on or off while you play.
 - Your saves stay in the game's folder. The launcher's **Saves** tab can
   copy them over from another install or bring back a backup.
 - Something wrong? The launcher's **Help** tab can copy a problem report to
