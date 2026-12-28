@@ -14,6 +14,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define FOUND_BURNOUT3 0x4C4u   /* byte, profile + this */
 #define FOUND_MADDEN   0x4C5u
@@ -29,9 +30,8 @@ void bo4_unlock_vehicles(void)
     if (on && g_eax) {
         if (!logged) {
             logged = 1;
-            fprintf(stderr, "[UNLOCK] Burnout 3 save flag %d -> 1, Madden %d -> 1\n",
-                    MEM8(g_eax + FOUND_BURNOUT3), MEM8(g_eax + FOUND_MADDEN));
-            fflush(stderr);
+            xbox_HostLog("[UNLOCK] Burnout 3 save flag %d -> 1, Madden %d -> 1\n",
+                         MEM8(g_eax + FOUND_BURNOUT3), MEM8(g_eax + FOUND_MADDEN));
         }
         MEM8(g_eax + FOUND_BURNOUT3) = 1;
         MEM8(g_eax + FOUND_MADDEN) = 1;

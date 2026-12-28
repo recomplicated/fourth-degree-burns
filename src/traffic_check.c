@@ -19,6 +19,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define MIN_CHECK_SPEED 0x42A040u   /* float, MPH */
 #define GAME_STATE      0x549178u   /* -> state; +4 -> mode object */
@@ -60,11 +61,10 @@ void bo4_traffic_check(void)
     stock = fn == TYPE_FN_TA || fn == TYPE_FN_CRASH;
     if (fn != logged) {             /* once per event type, not per check */
         logged = fn;
-        fprintf(stderr, "[TRAFFIC] event type fn 0x%08X (type %d): traffic "
-                "checking %s\n", fn,
-                fn ? (int)(MEM8(fn + 1)) : -1,  /* mov eax, imm32: its low byte */
-                stock ? "kept" : "off");
-        fflush(stderr);
+        xbox_HostLog("[TRAFFIC] event type fn 0x%08X (type %d): traffic "
+                     "checking %s\n", fn,
+                     fn ? (int)(MEM8(fn + 1)) : -1,  /* mov eax, imm32: its low byte */
+                     stock ? "kept" : "off");
     }
     if (stock) {
         sub_000F56C0_gen();

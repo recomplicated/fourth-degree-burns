@@ -19,6 +19,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define HALF_RATE_FLAG 0x5B297u   /* byte, in the game's state */
 
@@ -32,8 +33,7 @@ static int mod_on(void)
     if (on < 0) {
         on = xr_mod_on("frame_rate_60");
         if (on) {
-            fprintf(stderr, "[FRAME RATE] 60 fps everywhere\n");
-            fflush(stderr);
+            xbox_HostLog("[FRAME RATE] 60 fps everywhere\n");
         }
     }
     return on;

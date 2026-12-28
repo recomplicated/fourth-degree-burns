@@ -15,6 +15,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define STRENGTH 0x138Cu    /* float, car + this */
 
@@ -37,8 +38,7 @@ void bo4_aftertouch_steer(void)
     factor = (float)xr_mod_value("aftertouch", "strength");
     if (factor != logged) {
         logged = factor;
-        fprintf(stderr, "[AFTERTOUCH] strength %g x %g while steering\n", saved, factor);
-        fflush(stderr);
+        xbox_HostLog("[AFTERTOUCH] strength %g x %g while steering\n", saved, factor);
     }
     MEMF(car + STRENGTH) = saved * factor;
     sub_00100990_gen();

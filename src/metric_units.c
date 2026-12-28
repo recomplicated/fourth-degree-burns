@@ -13,6 +13,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define LANGUAGE    0x475CACu   /* 0 UK English, 1 US English, 2 and up others */
 #define NOT_ENGLISH 2u
@@ -25,9 +26,8 @@ void bo4_metric_units(void (*game)(void))
     if (on < 0) {
         on = xr_mod_on("metric_units");
         if (on) {
-            fprintf(stderr, "[UNITS] km/h, km and metres (language %u)\n",
-                    MEM32(LANGUAGE));
-            fflush(stderr);
+            xbox_HostLog("[UNITS] km/h, km and metres (language %u)\n",
+                         MEM32(LANGUAGE));
         }
     }
     if (!on) {

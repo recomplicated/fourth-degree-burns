@@ -21,6 +21,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define MESSAGE 0x18u           /* camera behaviour + these */
 #define DIRECTOR 0x54u
@@ -50,8 +51,7 @@ static float speed(uint32_t behaviour)
 
 static void log_flight(const char *how, float before, float after)
 {
-    fprintf(stderr, "[CRASH RETRY CAMERA] %s, %.2f s -> %.2f s\n", how, before, after);
-    fflush(stderr);
+    xbox_HostLog("[CRASH RETRY CAMERA] %s, %.2f s -> %.2f s\n", how, before, after);
 }
 
 void bo4_retry_path(void)
@@ -66,8 +66,7 @@ void bo4_retry_path(void)
         return;
     count = MEM32(behaviour + KEY_COUNT);
     if (count < 2 || count > MAX_KEYS) {
-        fprintf(stderr, "[CRASH RETRY CAMERA] %u keys, left alone\n", count);
-        fflush(stderr);
+        xbox_HostLog("[CRASH RETRY CAMERA] %u keys, left alone\n", count);
         return;
     }
     for (i = 0; i < count; i++) {

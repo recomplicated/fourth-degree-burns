@@ -14,6 +14,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define SPEED_SHARE 0x42B8C4u   /* float, of the car's top speed */
 
@@ -27,9 +28,8 @@ void bo4_speed_shake(void)
     if (on < 0) {
         on = xr_mod_on("no_speed_shake");
         if (on) {
-            fprintf(stderr, "[SHAKE] high-speed camera shake off (share %g)\n",
-                    MEMF(SPEED_SHARE));
-            fflush(stderr);
+            xbox_HostLog("[SHAKE] high-speed camera shake off (share %g)\n",
+                         MEMF(SPEED_SHARE));
         }
     }
     if (!on) {

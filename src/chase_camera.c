@@ -15,6 +15,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 #define FOLLOW 0x14u        /* pointer, camera + this */
 #define OFFSET_Y 0x04u      /* floats, follow values + these */
@@ -46,10 +47,9 @@ static void with_offsets(void (*place)(void))
     MEMF(follow + DOWN_ANGLE) = angle + (float)xr_mod_value("chase_camera", "tilt");
     if (!logged) {
         logged = 1;
-        fprintf(stderr, "[CAMERA] height %g -> %g, distance %g -> %g, tilt %g -> %g\n",
-                y, MEMF(follow + OFFSET_Y), -z, -MEMF(follow + OFFSET_Z),
-                angle, MEMF(follow + DOWN_ANGLE));
-        fflush(stderr);
+        xbox_HostLog("[CAMERA] height %g -> %g, distance %g -> %g, tilt %g -> %g\n",
+                     y, MEMF(follow + OFFSET_Y), -z, -MEMF(follow + OFFSET_Z),
+                     angle, MEMF(follow + DOWN_ANGLE));
     }
     place();
     MEMF(follow + OFFSET_Y) = y;

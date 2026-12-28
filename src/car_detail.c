@@ -16,6 +16,7 @@
 
 #include "recomp_types.h"
 #include "xr_mods.h"
+#include "platform/host_log.h"
 
 extern void sub_00015980_gen(void);
 
@@ -45,7 +46,6 @@ void bo4_car_detail(void)
         }
     if (changed && factor != logged) {
         logged = factor;
-        fprintf(stderr, "[DETAIL] %d model distances x %g\n", changed, factor);
-        fflush(stderr);
+        xbox_HostLog("[DETAIL] %d model distances x %g\n", changed, factor);
     }
 }
