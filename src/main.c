@@ -55,7 +55,7 @@ extern void xbe_entry_point(void);
 int recomp_dispatch_init(void);
 
 #define BO4_ENTRY_POINT 0x001DCEEDu
-#define BO4_SAVE_DIR    "saves\\bo4"
+#define BO4_SAVE_DIR    "saves/bo4"
 
 /* D3D's fence (XDK 5849, laid out as Burnout 3's): g_pDevice (0x003A07C8),
  * the submitted fence at device+0x2C (0x00392120 sends it), a pointer to the
@@ -214,7 +214,7 @@ int main(int argc, char **argv)
     if (!game_dir)
         game_dir = xr_installed("BO4_SAVE_DIR") ? "..\\game-data"
                                                 : BO4_DEFAULT_GAME_DIR;
-    snprintf(xbe_path, sizeof xbe_path, "%s\\default.xbe", game_dir);
+    snprintf(xbe_path, sizeof xbe_path, "%s/default.xbe", game_dir);
 
     xr_debug_init();
     if (seconds)
@@ -290,6 +290,7 @@ static int bo4_host_main(void)
 
     fence_start();
 
+    xr_ready();
     g_esp = XBOX_STACK_TOP;
     xr_debug_start();
 

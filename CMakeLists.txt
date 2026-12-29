@@ -23,7 +23,7 @@ if(NOT BO4_GEN_SOURCES)
     message(WARNING "no generated sources -- run ./regen.sh first")
 endif()
 
-add_executable(bo4
+set(BO4_SOURCES
     src/main.c
     src/recomp/recomp_manual.c
     src/traffic_check.c
@@ -38,14 +38,32 @@ add_executable(bo4
     ${XR_DEBUG_SOURCES}
     ${BO4_GEN_SOURCES}
 )
+if(ANDROID)
+    # The app's library, and the same objects as a program for the shell.
+    add_library(bo4_objects OBJECT ${BO4_SOURCES})
+    set_target_properties(bo4_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
+    target_link_libraries(bo4_objects PRIVATE xboxrecomp)   # its include folders
+    add_executable(bo4 $<TARGET_OBJECTS:bo4_objects>)
+    add_library(bo4_app SHARED $<TARGET_OBJECTS:bo4_objects>)
+    target_link_libraries(bo4_app PRIVATE xboxrecomp)
+    target_link_options(bo4_app PRIVATE -Wl,-u,ANativeActivity_onCreate
+        -Wl,--version-script=${CMAKE_SOURCE_DIR}/common/cmake/android-app.map)
+    set(BO4_COMPILED bo4_objects)
+else()
+    add_executable(bo4 ${BO4_SOURCES})
+    set(BO4_COMPILED bo4)
+endif()
 xr_generated_sources(${BO4_GEN_SOURCES})
 xr_windowed(bo4)
-target_include_directories(bo4 PRIVATE ${XR_DEBUG_INCLUDE_DIR})
+target_include_directories(${BO4_COMPILED} PRIVATE ${XR_DEBUG_INCLUDE_DIR})
 
 # The toolkit's umbrella target: every runtime library it builds.
-target_link_libraries(bo4 PRIVATE xboxrecomp kernel32 user32 gdi32 dbghelp)
+target_link_libraries(bo4 PRIVATE xboxrecomp)
+if(WIN32)
+    target_link_libraries(bo4 PRIVATE kernel32 user32 gdi32 dbghelp)
+endif()
 
-target_include_directories(bo4 PRIVATE
+target_include_directories(${BO4_COMPILED} PRIVATE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/src/recomp
     ${BO4_GEN_DIR}
@@ -56,7 +74,7 @@ target_include_directories(bo4 PRIVATE
 
 file(TO_NATIVE_PATH "${XR_EXTRACTED_DIR}/bo4" _bo4_game_dir)
 string(REPLACE "\\" "\\\\" _bo4_game_dir "${_bo4_game_dir}")
-target_compile_definitions(bo4 PRIVATE BO4_DEFAULT_GAME_DIR="${_bo4_game_dir}")
+target_compile_definitions(${BO4_COMPILED} PRIVATE BO4_DEFAULT_GAME_DIR="${_bo4_game_dir}")
 
 if(MSVC)
     target_compile_options(bo4 PRIVATE /W4 /WX- /O2 /bigobj /MP${XR_COMPILE_JOBS})
