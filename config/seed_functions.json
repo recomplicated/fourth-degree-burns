@@ -14,5 +14,26 @@
  {
   "start": "0x0027B8FA",
   "note": "CRT x87 special-case stub (fstp st(0) x2, fld [0x0041C550]) in the same table at 0x0041C1B4; not found at all."
- }
+ },
+ {"start": "0x0008C820", "note": "address taken at 0x0008C175 (missing_functions.py)"},
+ {"start": "0x001E0988", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x001E0B82", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x002766E2", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x002767DC", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x002794C4", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x00279678", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027B1F9", "note": "pointer at 0x0041C4E2 (missing_functions.py)"},
+ {"start": "0x0027B232", "note": "pointer at 0x0041C4C2 (missing_functions.py)"},
+ {"start": "0x0027B254", "note": "in a table of functions, at 0x0041C4AE (missing_functions.py)"},
+ {"start": "0x0027B261", "note": "pointer at 0x0041C4CE (missing_functions.py)"},
+ {"start": "0x0027B69D", "note": "pointer at 0x0041C54A (missing_functions.py)"},
+ {"start": "0x0027B866", "note": "in a table of functions, at 0x0041C4AA (missing_functions.py)"},
+ {"start": "0x0027BEC6", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027C738", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027C96E", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027DB85", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027DC2B", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027DD68", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027E4B2", "note": "__finally handler (missing_functions.py)"},
+ {"start": "0x0027E96D", "note": "__finally handler (missing_functions.py)"}
 ]
