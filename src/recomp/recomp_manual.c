@@ -50,7 +50,9 @@ typedef void (*recomp_func_t)(void);
 
 /* Thread-local, like every guest register: a plain extern here would read
  * and write the wrong copy. */
+#ifndef RECOMP_REGS_IN_ONE
 extern RECOMP_TLS uint32_t g_eax;
+#endif
 extern ptrdiff_t g_xbox_mem_offset;
 
 /* ── Wrapped functions ─────────────────────────────────────── */

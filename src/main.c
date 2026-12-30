@@ -48,7 +48,9 @@
 
 /* RECOMP_TLS is required: the runtime defines these thread-local, and a plain
  * extern resolves to the image's TLS template rather than this thread's copy. */
+#ifndef RECOMP_REGS_IN_ONE
 extern RECOMP_TLS uint32_t g_esp;
+#endif
 extern ptrdiff_t g_xbox_mem_offset;
 
 extern void xbe_entry_point(void);
