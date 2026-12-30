@@ -47,7 +47,7 @@ exe's, the file is where it comes from.
    `sub_000F56C0_gen`) and raises the threshold for the call only, unless the
    event is Traffic Attack or Crash.
 
-## Boost fills three times faster (data mod)
+## Triple boost (data mod)
 
 1. "Boost Earning Multiplier" in the tuning table: `0x42B958`, 0.667 in a
    race. Patching that one value changed nothing in play.
@@ -83,7 +83,7 @@ during aftertouch:
    the call, by its value `strength` (2 by default; the Mods tab changes it at
    once). A data mod would need one patch per car in `vdb.bin`.
 
-## Burnout 3 car and Madden van unlocked (code mod)
+## Unlock bonus vehicles (code mod)
 
 1. The game must look for the other games' saves by title ID. Burnout 3's
    (`0x4541005B`) and Madden's (`0x45410075`) each have a function that does
@@ -95,7 +95,7 @@ during aftertouch:
    `src/vehicle_unlock.c` sets both bytes before it. The game saves them,
    so the vehicles stay unlocked without the mod.
 
-## Detailed cars farther away (code mod)
+## Increased car detail distance (code mod)
 
 1. The car and traffic drawing (`sub_001AEC00`, `sub_001A70D0`) compare the
    squared distance to the camera with a few globals. `sub_00015980` sets
@@ -110,7 +110,7 @@ during aftertouch:
    have a detailed model, those up to 8 a simple one, and each section
    carries a ready-made list of what can be seen from it.
 
-## No screen shake at high speed (code mod)
+## No high-speed camera shake (code mod)
 
 1. All the camera's shakes are one effect with 13 types, updated by
    `sub_0014B850` and started by `sub_0014B5F0` (ecx = the type). Its callers
@@ -140,7 +140,7 @@ Races run at 60 fps; the rest of the game at 30.
    before the second. One switch for all of it: the game itself is not made
    any lighter, so the biggest pileups drop below 60 on slower PCs.
 
-## Higher chase camera (code mod)
+## Custom chase camera (code mod)
 
 1. The names "Camera/Follow", "Camera/Bumper" and "Camera/Look Back" in the
    tuning table are per car, so their addresses there say nothing. The code
@@ -174,7 +174,7 @@ Races run at 60 fps; the rest of the game at 30.
    once they are set, for message 0x2C only.
 5. More than 300 from the path, the game does not fly at all.
 
-## Kilometres per hour (code mod)
+## Metric units (code mod)
 
 1. The XBE has "KPH" beside "MPH", and `HUDUnitKilometres` beside
    `HUDUnitMiles`; the US disc's `MainUS.bin` has the text for all of them.

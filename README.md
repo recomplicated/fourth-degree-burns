@@ -110,23 +110,23 @@ on from your next start. All are off until you choose them.
   The idea comes from DeimanSt's
   [Burnout Re-Balanced](https://github.com/DeimanSt/Burnout-Re-Balance) for
   the PS2.
-- **Boost fills three times faster**, at every bar length.
+- **Triple boost**, at every bar length.
 - **Stronger aftertouch.** After a crash, your wreck steers harder: twice as
   hard by default, tunable in the game's Esc menu.
-- **Burnout 3 car and Madden van unlocked**, without a save from either
+- **Unlock bonus vehicles**, without a save from either
   game. They stay in your profile if you turn the mod off again.
-- **Detailed cars farther away.** Cars and traffic change to their simpler
+- **Increased car detail distance.** Cars and traffic change to their simpler
   models much farther off, where it is harder to see: three times as far by
   default, tunable in the game's Esc menu.
-- **No screen shake at high speed.** Crashes and hits still shake the camera.
+- **No high-speed camera shake.** Crashes and hits still shake the camera.
 - **60 fps everywhere.** Menus, split screen, takedown cameras and Crash events
   run at 60 fps, as races already do, at the same game speed. The biggest
   pileups can still slow down.
-- **Higher chase camera.** A better view of the road ahead. Height, distance
+- **Custom chase camera.** A better view of the road ahead. Height, distance
   and tilt are tunable in the game's Esc menu.
 - **Faster Crash retries.** The camera flies back to the start three times as
   fast by default, tunable in the game's Esc menu.
-- **Kilometres per hour.** Speeds in KPH and distances in kilometres and
+- **Metric units.** Speeds in KPH and distances in kilometres and
   metres, the game's own metric units.
 
 <img width="642" height="672" alt="image" src="https://github.com/user-attachments/assets/95a003b7-9d60-4f8e-a90d-7b4e04d4260b" />
