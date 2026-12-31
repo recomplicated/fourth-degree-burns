@@ -190,6 +190,25 @@ Races run at 60 fps; the rest of the game at 30.
 5. The speedometer's label is chosen when it is made and its number every
    frame, so the mod is on or off from the start.
 
+## Skip intro movies (code mod)
+
+The idea is the PS2 cheat "Startup Movie Skip" by Jack and Vee, which ends a
+startup movie when Start is pressed. None of its addresses apply here.
+
+1. The XBE's list of movie names (`0x428A98`, 0x22 bytes each) has EA, CRRW and
+   ATTR at 0x10 to 0x12. `sub_00082BE0` picks one (eax), and three functions
+   call it with those: `sub_000923E0` (EA), `sub_00092340` (Criterion) and
+   `sub_00092150` (the opening movie). They are the startup's screens.
+2. A screen is called with an event at [esp + 4]: 3 as it opens, 4 each frame, 5
+   for a button. `0x5D7A54` is the menus' movie: 2 loading, 3 playing, 4 ended.
+   At 4 the frame event sends the screen button 2, "continue", which stops the
+   movie and opens the next screen.
+3. Logged in the unchanged game: Start already skips the opening movie, but does
+   nothing during the logos (3 and 8 seconds).
+4. `src/skip_intro.c` turns 3 into 4 before the frame event, so the game moves on
+   by itself. The title screen plays the opening movie again after 80 seconds
+   without a button; that showing is left alone.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.
