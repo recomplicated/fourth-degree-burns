@@ -128,8 +128,8 @@ on from your next start. All are off until you choose them.
   fast by default, tunable in the game's Esc menu.
 - **Metric units.** Speeds in KPH and distances in kilometres and
   metres, the game's own metric units.
-- **Skip intro movies.** Straight to the title screen, without the EA and
-  Criterion logos and the opening movie. The idea comes from Jack and Vee's
+- **Skippable logos.** Start or a face button skips the EA and Criterion
+  logos, as it already does the opening movie. The idea comes from Jack and Vee's
   [Startup Movie Skip](https://github.com/Chrome4fan4/Movie-Skip) for the PS2.
 
 <img width="642" height="672" alt="image" src="https://github.com/user-attachments/assets/95a003b7-9d60-4f8e-a90d-7b4e04d4260b" />

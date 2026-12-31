@@ -114,15 +114,14 @@ void bo4_retry_move(void);                         /* crash_retry_camera.c */
 void sub_00155F30(void) { bo4_retry_move(); }      /* the same from close by, in one move */
 
 extern void sub_000923E0_gen(void);
-extern void sub_00092340_gen(void);
-extern void sub_00092150_gen(void);
-void bo4_ea_screen(void);                          /* skip_intro.c */
-void bo4_criterion_screen(void);
-void bo4_opening_screen(void);
+void bo4_ea_logo(void);                            /* skip_logos.c */
 
-void sub_000923E0(void) { bo4_ea_screen(); }       /* the EA logo's screen */
-void sub_00092340(void) { bo4_criterion_screen(); } /* the Criterion logo's */
-void sub_00092150(void) { bo4_opening_screen(); }  /* the opening movie's */
+void sub_000923E0(void) { bo4_ea_logo(); }         /* the EA logo's screen */
+
+extern void sub_00092340_gen(void);
+void bo4_criterion_logo(void);                     /* skip_logos.c */
+
+void sub_00092340(void) { bo4_criterion_logo(); }  /* the Criterion logo's screen */
 
 /* The functions that pick MPH or KPH, miles or km, by the game's language. */
 void bo4_metric_units(void (*game)(void));         /* metric_units.c */

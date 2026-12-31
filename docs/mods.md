@@ -190,7 +190,7 @@ Races run at 60 fps; the rest of the game at 30.
 5. The speedometer's label is chosen when it is made and its number every
    frame, so the mod is on or off from the start.
 
-## Skip intro movies (code mod)
+## Skippable logos (code mod)
 
 The idea is the PS2 cheat "Startup Movie Skip" by Jack and Vee, which ends a
 startup movie when Start is pressed. None of its addresses apply here.
@@ -203,11 +203,13 @@ startup movie when Start is pressed. None of its addresses apply here.
    for a button. `0x5D7A54` is the menus' movie: 2 loading, 3 playing, 4 ended.
    At 4 the frame event sends the screen button 2, "continue", which stops the
    movie and opens the next screen.
-3. Logged in the unchanged game: Start already skips the opening movie, but does
-   nothing during the logos (3 and 8 seconds).
-4. `src/skip_intro.c` turns 3 into 4 before the frame event, so the game moves on
-   by itself. The title screen plays the opening movie again after 80 seconds
-   without a button; that showing is left alone.
+3. Logged in the unchanged game: Start, Back, A, B and Y each send the opening
+   movie's screen that button 2, but the logos' screens never get one.
+4. The pads are at `0x4EE4A4`, 0x168 bytes each. The 16 bits at + 0x14 + button
+   x 0xC are set for the one frame a button goes down (`sub_00015C90` reads
+   them). Start is 0xC, Back 0xD, A, B, X and Y 0x10 to 0x13.
+5. `src/skip_logos.c` turns 3 into 4 in a logo's frame event when one of those is
+   pressed, so the game moves on by itself. Each press skips one logo.
 
 ## What did not work
 
