@@ -14,7 +14,7 @@ Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
 
 ## What you need
 
-- Windows 10 or 11, 64-bit, or [Linux with Proton](#linux)
+- Windows 10 (1803 or later) or 11, 64-bit, or [Linux with Proton](#linux)
 - An NVIDIA GTX 900 series, AMD RX 400 or newer, with a graphics driver
   from 2023 or later
 - Your own Burnout Revenge (USA) disc, as a disc image (.iso)
@@ -24,26 +24,27 @@ Arts or Criterion Games. Burnout is a trademark of Electronic Arts Inc.
 
 1. Download the release zip (not GitHub's "Source code" archives, which
    won't build) and unpack it into a folder of its own.
-2. Start `setup.exe`, browse to your disc image (or drag it onto the window)
-   and press **Install**. Setup builds the game on your PC: about 3 minutes,
-   plus 240 MB of downloads. Nothing is installed outside the folder. If
-   Windows warns that `setup.exe` came from the internet, choose **More info**,
-   then **Run anyway**.
+2. Start `Burnout Revenge.exe`, browse to your disc image (or drag it onto the
+   window) and press **Install**. It builds the game on your PC in about 3
+   minutes. Everything it needs is in the download, and nothing is installed
+   outside the folder. If Windows warns that it came from the internet, choose
+   **More info**, then **Run anyway**.
 
-<img width="722" height="725" alt="setup" src="https://github.com/user-attachments/assets/f4a417d0-46ed-4495-82e9-f2946632f8f2" />
-
-3. Press **Continue** to open the launcher, pick your settings and press
-   **Play**.
+3. Press **Continue**, pick your settings and press **Play**.
 
 <img width="642" height="672" alt="launcher" src="https://github.com/user-attachments/assets/c38a42f1-c916-4a9d-8ed7-63e1022dc6e2" />
 
-From then on, start the game with `Burnout Revenge.exe` in the folder. The
-first start prepares the graphics, for about half a minute on an older PC.
+From then on, the same `Burnout Revenge.exe` starts the game. The first start
+prepares the graphics, for about half a minute on an older PC.
+
+The game starts in fullscreen, at 2x resolution with 8x anisotropic filtering.
+Change that in the launcher's **Graphics** tab, or in the game with **Esc** or
+**Back** + **Start**.
 
 ## Linux
 
-Setup and the game run under Steam's Proton. This is new: so far it's tested
-on one PC, an AMD RX 480 with Bazzite. Steam Deck, newer AMD, NVIDIA and Intel
+Setup and the game run under Steam's Proton. Tested on a PC with an AMD RX 480
+and Bazzite, and on a Legion Go S with SteamOS. Steam Deck, NVIDIA and Intel
 cards are untested on Linux:
 [reports are welcome](https://github.com/recomplicated/fourth-degree-burns/issues),
 good or bad.
@@ -72,6 +73,9 @@ tried on a real Flatpak Steam yet.
   sound** tab, which lists the keys.
 - Sound is stereo by default. For surround speakers, choose 5.1 in the
   launcher's **Controls and sound** tab.
+- **Start** or a face button skips the EA and Criterion logos, as it already did
+  the opening movie. The idea comes from Jack and Vee's
+  [Startup Movie Skip](https://github.com/Chrome4fan4/Movie-Skip) for the PS2.
 - Your saves stay in the game's folder. The launcher's **Saves** tab can
   copy them over from another install or bring back a backup.
 - Something wrong? The launcher's **Help** tab can copy a problem report to
@@ -83,8 +87,7 @@ tried on a real Flatpak Steam yet.
 ## Upscaled textures
 
 Roads, cars, signs and the on-screen text look clearer up close, with the
-game's textures at twice their size. This is experimental, and off until you
-create them:
+game's textures at twice their size. They are off until you create them:
 
 1. Open the launcher's **Textures** tab and press **Create**. It takes about
    1 minute on an RTX 3080 or 4 on an RX 480, and 1.8 GB of disk space.
@@ -128,9 +131,6 @@ on from your next start. All are off until you choose them.
   fast by default, tunable in the game's Esc menu.
 - **Metric units.** Speeds in KPH and distances in kilometres and
   metres, the game's own metric units.
-- **Skippable logos.** Start or a face button skips the EA and Criterion
-  logos, as it already does the opening movie. The idea comes from Jack and Vee's
-  [Startup Movie Skip](https://github.com/Chrome4fan4/Movie-Skip) for the PS2.
 
 <img width="642" height="672" alt="image" src="https://github.com/user-attachments/assets/95a003b7-9d60-4f8e-a90d-7b4e04d4260b" />
 <img width="608" height="605" alt="The Mods tab in the game's settings menu" src="https://github.com/user-attachments/assets/132988fd-82eb-4ca1-a05d-a6d097086c39" />
@@ -145,11 +145,11 @@ and new mods are welcome as pull requests.
 ## Updating
 
 Press **Update** in the launcher when it says a new version is out, or start
-setup again: `setup.exe` on Windows, `setup-linux.sh` on Linux. Your saves are
-backed up first, and your settings stay.
+setup again from its **Help** tab. Your saves are backed up first, and your
+settings stay.
 
 Coming from 0.1 or 0.2? Delete the `source` folder, unpack the new zip over
-your install and run `setup.exe`.
+your install and start `Burnout Revenge.exe`.
 
 ## No game data here
 
