@@ -190,7 +190,7 @@ Races run at 60 fps; the rest of the game at 30.
 5. The speedometer's label is chosen when it is made and its number every
    frame, so the mod is on or off from the start.
 
-## Skippable logos (code mod)
+## Skippable logos (always on, not in the Mods tab)
 
 The idea is the PS2 cheat "Startup Movie Skip" by Jack and Vee, which ends a
 startup movie when Start is pressed. None of its addresses apply here.

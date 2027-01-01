@@ -1,20 +1,18 @@
 /*
- * A button skips the EA and Criterion logos: the mod skip_logos
- * (config/mods.ini), off by default.
+ * A button skips the EA and Criterion logos. Always on (user's call, 2027-01-01).
  *
  * The game already lets a button skip the opening movie, but not the logos
  * before it. Each logo is a screen that plays one movie (sub_000923E0 EA,
  * sub_00092340 Criterion): a function called with an event, 4 each frame. When
  * its movie has ended, the frame event moves on to the next screen.
  *
- * So when a button is pressed while a logo plays, the mod says its movie has
+ * So when a button is pressed while a logo plays, this says its movie has
  * ended. The game stops it and moves on the way it always does.
  * How it was found: docs/mods.md.
  */
 #include <stdint.h>
 
 #include "recomp_types.h"
-#include "xr_mods.h"
 #include "platform/host_log.h"
 
 #define MOVIE 0x5D7A54u         /* the menus' movie: */
@@ -46,11 +44,7 @@ static int button_pressed(void)
 
 static void logo(const char *name)
 {
-    static int on = -1;
-
-    if (on < 0)
-        on = xr_mod_on("skip_logos");
-    if (!on || MEM32(g_esp + 4) != EVENT_FRAME || MEM32(MOVIE) != MOVIE_PLAYING
+    if (MEM32(g_esp + 4) != EVENT_FRAME || MEM32(MOVIE) != MOVIE_PLAYING
         || !button_pressed())
         return;
     MEM32(MOVIE) = MOVIE_ENDED;
