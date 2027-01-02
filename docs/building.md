@@ -21,7 +21,7 @@ each other (the compiler, CMake and Ninja are downloaded in step 3):
 ```
 workspace/
   fourth-degree-burns/          this repo and its submodule
-  xboxrecomp/                   the toolkit: branch integration of the fork
+  xboxrecomp/                   the toolkit: the fork, recomplicated/xboxrecomp
   deps/vulkan/include/          Vulkan-Headers (headers only)
   deps/imgui/                   Dear ImGui v1.93.0, for the renderer's menus (Esc, F1) and panel (F10)
   extracted/bo4/                your own unpacked disc (default.xbe and data)
@@ -30,7 +30,7 @@ workspace/
 ```
 git clone https://github.com/recomplicated/fourth-degree-burns
 git -C fourth-degree-burns submodule update --init
-git clone -b integration https://github.com/recomplicated/xboxrecomp xboxrecomp
+git clone https://github.com/recomplicated/xboxrecomp xboxrecomp
 git clone https://github.com/KhronosGroup/Vulkan-Headers deps/vulkan
 git clone -b v1.93.0 https://github.com/ocornut/imgui deps/imgui
 git -C xboxrecomp checkout $(cat fourth-degree-burns/TOOLKIT_COMMIT)
