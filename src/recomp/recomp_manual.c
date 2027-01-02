@@ -123,6 +123,11 @@ void bo4_criterion_logo(void);                     /* skip_logos.c */
 
 void sub_00092340(void) { bo4_criterion_logo(); }  /* the Criterion logo's screen */
 
+extern void sub_0006C9A0_gen(void);
+void bo4_hud_widescreen(void);                     /* hud_widescreen.c */
+
+void sub_0006C9A0(void) { bo4_hud_widescreen(); }  /* drawing the race HUD */
+
 /* The functions that pick MPH or KPH, miles or km, by the game's language. */
 void bo4_metric_units(void (*game)(void));         /* metric_units.c */
 

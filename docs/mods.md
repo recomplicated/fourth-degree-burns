@@ -211,6 +211,22 @@ startup movie when Start is pressed. None of its addresses apply here.
 5. `src/skip_logos.c` turns 3 into 4 in a logo's frame event when one of those is
    pressed, so the game moves on by itself. Each press skips one logo.
 
+## HUD in widescreen (follows the Widescreen setting, not in the Mods tab)
+
+The game has a widescreen mode, but its HUD stays 640 wide and is stretched
+with the picture.
+
+1. The constants 1/640 and 1/480 led to the 2D drawing, and `sub_001CE850`,
+   which draws a tree of parts: each has a place and a scale in its parent
+   (+0, +8) and a list of its children (+0x44). `sub_0006C9A0` draws the race
+   HUD's tree, one for each player.
+2. Logged in a race, the root has only a few children, the anchors: at x 30,
+   320 and 610. Everything else hangs from one of them.
+   In split screen each player has one more, 640 wide at x 0: it covers that
+   half of the picture, so it is left alone.
+3. `src/hud_widescreen.c` draws each anchor 3/4 as wide for the call, about
+   its edge of the screen (or the middle), then puts it back.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.
