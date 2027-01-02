@@ -244,6 +244,8 @@ file draws them in their own shape:
   The rule goes by what an item measures: groups at a side stay at that side,
   wide ones go to the middle, backgrounds and the map keep the full width.
   In an options line, all from the left arrow on moves together.
+  The results' panels wait just beside the 640 wide stage, where a narrowed
+  one would show, so a panel goes further out the more of it is off the stage.
 - **The stars to the next rank** ("FlyingTextEffect", `sub_000C6200`) size
   their letters by height alone, so their width is narrowed there.
 - The loading screen's photos are left stretched: they slide by one at a time,

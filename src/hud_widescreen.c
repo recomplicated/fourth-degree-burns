@@ -135,10 +135,11 @@ void bo4_hud_widescreen(void)
 #define KIND_EMPTY   0x13u
 #define SCRIPTED     16384         /* depths of items the movie's script adds */
 #define MAX_DEPTH    32
+#define SLACK        40.0f         /* so far past a side is still at rest */
 
 typedef struct { float x0, y0, x1, y1; } box_t;
 
-enum { LOOK, LEAVE, IN_PLACE };    /* what to do with the items inside */
+enum { LOOK, LEAVE, IN_PLACE, SLIDE };    /* what to do with the items inside */
 
 static uint32_t kind(uint32_t item) { return MEM32(item + ITEM_KIND) >> 25; }
 static int holds(uint32_t item) { return kind(item) == KIND_CLIP || kind(item) == KIND_MOVIE; }
@@ -337,19 +338,69 @@ static int is_photo(const box_t *b)
     return near_to(b->y0, 0.0f) && b->y1 - b->y0 > 300.0f && b->x1 - b->x0 < 300.0f;
 }
 
+/* A panel waits just beside the 4:3 picture, and narrowed about the middle it would show.
+ * How much further out it goes: nothing at rest, all it takes when it is out of the picture. */
+static float further_out(const box_t *b)
+{
+    float w = b->x1 - b->x0, left = -b->x0, right = b->x1 - WIDTH, out = left > right ? left : right;
+    float all = WIDTH / 2 * (1.0f - NARROW), part;
+
+    if (w > WIDTH || out <= SLACK || (left > 0.0f && right > 0.0f))
+        return 0.0f;
+    part = out >= w ? 1.0f : (out - SLACK) / (w - SLACK);
+    return left > right ? -all * part : all * part;
+}
+
+/* A panel, such as the results', on its way in or out. */
+static int is_sliding(uint32_t item, const box_t *b)
+{
+    return holds(item) && b->x1 - b->x0 > 500.0f && b->x1 - b->x0 < 600.0f
+        && (b->x0 < -4.0f || b->x1 > WIDTH + 4.0f);
+}
+
+/* In a group narrowed about the middle. */
+static void draw_in_group(uint32_t ctx, uint32_t item, int clip, int *masks, int *inside)
+{
+    uint32_t x = ctx + CTX_MATRIX + 16;
+    float was = MEMF(x);
+
+    *inside = LEAVE;
+    if (clip)
+        *masks = clip > 0;
+    else if (!*masks && holds(item)) {
+        box_t b = box_of(item);
+
+        b.x0 = WIDTH / 2 + (b.x0 - WIDTH / 2) / NARROW;
+        b.x1 = WIDTH / 2 + (b.x1 - WIDTH / 2) / NARROW;
+        if (b.x1 - b.x0 > WIDTH)
+            *inside = SLIDE;
+        MEMF(x) = was + further_out(&b);
+    }
+    sub_0026F5C0_gen();
+    MEMF(x) = was;
+}
+
 void bo4_menu_widescreen(void)
 {
     static int level, mode[MAX_DEPTH];
     static uint32_t list[MAX_DEPTH];
+    static int masks[MAX_DEPTH];      /* in a narrowed group: between a mask and its end */
     static float masked[MAX_DEPTH];   /* what a mask above is narrowed about; or -1 */
     static float value[MAX_DEPTH];    /* in an options line: what is right of this goes together */
     uint32_t ctx = MEM32(g_esp + 4), item = MEM32(g_esp + 8), m = ctx + CTX_MATRIX;
     int clip = (int32_t)MEM32(g_esp + 12), inside = LOOK, here;
-    float about = -1.0f, next_value = 1e9f, a, c, x;
+    float about = -1.0f, next_value = 1e9f, out = 0.0f, a, c, x;
     box_t b;
 
     if (!widescreen() || level >= MAX_DEPTH - 1 || (here = level ? mode[level] : LOOK) == LEAVE) {
         sub_0026F5C0_gen();
+        return;
+    }
+    if (here == SLIDE) {
+        level++;
+        masks[level] = 0;
+        draw_in_group(ctx, item, clip, &masks[level - 1], &mode[level]);
+        level--;
         return;
     }
     if (level == 0) {
@@ -362,10 +413,12 @@ void bo4_menu_widescreen(void)
     } else if (clip == 0 && masked[level] >= 0.0f) {
         about = masked[level];
     } else {
+        box_t whole = box_of(item);
+
         b = shown(ctx, item, 0);
         if (empty(&b) || is_photo(&b)) {
             inside = LEAVE;
-        } else if (box_of(item).x0 > value[level]) {
+        } else if (whole.x0 > value[level]) {
             about = edge(WIDTH);
         } else if (here == IN_PLACE) {
             inside = IN_PLACE;
@@ -373,8 +426,13 @@ void bo4_menu_widescreen(void)
                 about = (b.x0 + b.x1) / 2;
             else if (!holds(item))
                 inside = LEAVE;
+        } else if (is_sliding(item, &whole)) {
+            about = WIDTH / 2;
+            out = further_out(&whole);
+            inside = LEAVE;
         } else if (is_row(ctx, item, 0)) {
             about = WIDTH / 2;
+            inside = LEAVE;
         } else if (is_picture(ctx, item)) {
             inside = IN_PLACE;
         } else if (!at_side(&b) || kind(item) == KIND_TEXT) {
@@ -392,13 +450,14 @@ void bo4_menu_widescreen(void)
     c = MEMF(m + 8);
     x = MEMF(m + 16);
     if (about >= 0.0f) {
-        inside = LEAVE;
+        inside = inside == LOOK && about == WIDTH / 2 && holds(item) ? SLIDE : LEAVE;
         MEMF(m) = a * NARROW;
         MEMF(m + 8) = c * NARROW;
-        MEMF(m + 16) = about + (x - about) * NARROW;
+        MEMF(m + 16) = about + (x - about) * NARROW + out;
     }
     level++;
     mode[level] = inside;
+    masks[level] = 0;
     masked[level] = -1.0f;
     value[level] = next_value;
     list[level] = holds(item) ? first_in(item) : 0;
