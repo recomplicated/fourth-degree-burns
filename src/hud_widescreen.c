@@ -4,8 +4,9 @@
  * The game draws its HUD 640 wide whatever the picture's shape. sub_0006C9A0
  * (ebx = the HUD) draws a tree of parts for each player; each part hangs from
  * one of a few anchors, near the left edge, the middle or the right edge. For
- * the call each anchor is drawn 3/4 as wide, about its edge of the screen or
- * the middle, and then put back. How it was found: docs/mods.md.
+ * the call each anchor is drawn 3/4 as wide, about the middle or its edge of
+ * what the overscan crop leaves, and then put back. How it was found:
+ * docs/mods.md.
  *
  * On when the console's widescreen setting is.
  */
@@ -29,10 +30,13 @@
 #define PART_CHILD   0x44u         /* a list: the next one, then at + 8 the part */
 
 extern void sub_0006C9A0_gen(void);
+extern unsigned nv2a_vk_present_overscan_is(void);   /* the toolkit's nv2a_vk_present.h: per mille */
 
 static float edge(float x)
 {
-    return x < WIDTH / 3 ? 0.0f : x > WIDTH * 2 / 3 ? WIDTH : WIDTH / 2;
+    float crop = WIDTH * (float)nv2a_vk_present_overscan_is() / 1000.0f;
+
+    return x < WIDTH / 3 ? crop : x > WIDTH * 2 / 3 ? WIDTH - crop : WIDTH / 2;
 }
 
 void bo4_hud_widescreen(void)

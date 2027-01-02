@@ -225,7 +225,8 @@ with the picture.
    In split screen each player has one more, 640 wide at x 0: it covers that
    half of the picture, so it is left alone.
 3. `src/hud_widescreen.c` draws each anchor 3/4 as wide for the call, about
-   its edge of the screen (or the middle), then puts it back.
+   its edge of the screen (or the middle), then puts it back. The edge is the
+   one the overscan crop leaves, or the crop would eat the margin.
 
 ## What did not work
 
