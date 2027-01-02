@@ -228,6 +228,27 @@ with the picture.
    its edge of the screen (or the middle), then puts it back. The edge is the
    one the overscan crop leaves, or the crop would eat the margin.
 
+The song's card, the start's texts and the menus are stretched too. The same
+file draws them in their own shape:
+
+- **The song's card (EA Trax)** is a tree of its own, at `0x479130`.
+  `sub_0003EE60` scales its root to the picture before each draw, so the root
+  is narrowed inside the draw call (`sub_001CE850`).
+- **The 3, 2, 1**: `sub_0001C430` takes its width from the picture's
+  (`0x556DB0`).
+- **The menus and the pause screen** are drawn by Apt, EA's Flash player, on a
+  640x480 stage. `sub_0026F5C0` (context, item, mask) draws one item of the
+  tree. An item has its kind in the top 7 bits of +4, its matrix at +0xC, its
+  character at +0x48, the next item at +0x50, its depth at +0x54 and its flags
+  at +0x58. `sub_002710C9` measures one.
+  The rule goes by what an item measures: groups at a side stay at that side,
+  wide ones go to the middle, backgrounds and the map keep the full width.
+  In an options line, all from the left arrow on moves together.
+- **The stars to the next rank** ("FlyingTextEffect", `sub_000C6200`) size
+  their letters by height alone, so their width is narrowed there.
+- The loading screen's photos are left stretched: they slide by one at a time,
+  and choosing a side for each made them jump.
+
 ## What did not work
 
 - **More boost per takedown.** A takedown adds a bar and fills it anyway.

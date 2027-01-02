@@ -128,6 +128,26 @@ void bo4_hud_widescreen(void);                     /* hud_widescreen.c */
 
 void sub_0006C9A0(void) { bo4_hud_widescreen(); }  /* drawing the race HUD */
 
+extern void sub_001CE850_gen(void);
+void bo4_trax_widescreen(void);                    /* hud_widescreen.c */
+
+void sub_001CE850(void) { bo4_trax_widescreen(); } /* drawing a tree of 2D parts */
+
+extern void sub_0026F5C0_gen(void);
+void bo4_menu_widescreen(void);                     /* hud_widescreen.c */
+
+void sub_0026F5C0(void) { bo4_menu_widescreen(); }  /* drawing one item of a menu */
+
+extern void sub_0001C430_gen(void);
+void bo4_countdown_widescreen(void);               /* hud_widescreen.c */
+
+void sub_0001C430(void) { bo4_countdown_widescreen(); }  /* the start's 3, 2, 1 */
+
+extern void sub_000C6200_gen(void);
+void bo4_flying_text_widescreen(void);             /* hud_widescreen.c */
+
+void sub_000C6200(void) { bo4_flying_text_widescreen(); }  /* a text the menus size themselves */
+
 /* The functions that pick MPH or KPH, miles or km, by the game's language. */
 void bo4_metric_units(void (*game)(void));         /* metric_units.c */
 
